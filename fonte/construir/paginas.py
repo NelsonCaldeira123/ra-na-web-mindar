@@ -122,6 +122,8 @@ def inicio(g, numeros):
         ["Versão", "%s (%s)" % (curso["versao"], curso["ano"])],
         ["Língua", "Português (Portugal)"],
         ["Público", "Estudantes do ensino superior e docentes de multimédia, design, comunicação, educação e património; não exige experiência de programação no Módulo 1 e pede noções de HTML nos restantes"],
+        ["DOI", '<a href="https://doi.org/%s">https://doi.org/%s</a> (versão %s); todas as versões: <a href="https://doi.org/%s">%s</a>' % (curso["doi"], curso["doi"], curso["versao"], curso["doi_conceito"], curso["doi_conceito"])],
+        ["Em linha", '<a href="%s">%s</a> · código em <a href="%s">GitHub</a>' % (curso["site"], curso["site"], curso["repositorio"])],
         ["Formato", "Páginas web autónomas (HTML, CSS, JavaScript), que funcionam sem internet; pacote SCORM 1.2 para plataformas de aprendizagem"],
         ["Origem", e(curso["origem"])],
     ]))
@@ -263,12 +265,18 @@ def textos(g, numeros):
     autores = ", ".join(a["nome"] for a in curso["autores"])
     readme = """# %(titulo)s
 
+[![DOI](https://zenodo.org/badge/DOI/%(doi_conceito)s.svg)](https://doi.org/%(doi_conceito)s)
+
+**Ver em linha:** %(site)s
+
 Recurso educativo aberto (REA) com quatro módulos sobre realidade aumentada na Web: experiências que abrem no navegador do telemóvel a partir de um cartaz, sem instalar nenhuma aplicação, feitas com A-Frame e MindAR.
 
 - **Autores:** %(autores)s
 - **Versão:** %(versao)s (%(ano)s)
 - **Língua:** português (Portugal)
 - **Licenças:** textos, esquemas, cartaz, modelo e som em CC BY-SA 4.0; código em MIT (ver `LICENCA.md`)
+- **Zenodo:** versão 1.0 em https://doi.org/%(doi)s; todas as versões em https://doi.org/%(doi_conceito)s
+- **Repositório:** %(repositorio)s
 
 ## Como usar
 
@@ -309,7 +317,7 @@ python3 construir/gerar.py
 ## Como citar
 
 %(citar)s
-""" % {"titulo": TITULO_LONGO, "autores": autores, "versao": curso["versao"], "ano": curso["ano"], "mods": mods, "citar": citar}
+""" % {"titulo": TITULO_LONGO, "autores": autores, "versao": curso["versao"], "ano": curso["ano"], "mods": mods, "citar": citar, "doi": curso["doi"], "doi_conceito": curso["doi_conceito"], "site": curso["site"], "repositorio": curso["repositorio"]}
     licenca = """# Licenças
 
 ## Conteúdos: CC BY-SA 4.0
@@ -336,6 +344,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 """ % {"titulo": TITULO_LONGO, "ano": curso["ano"], "autores": autores}
     meta = json.dumps({
         "titulo": TITULO_LONGO, "autores": [a["nome"] for a in curso["autores"]], "versao": curso["versao"], "ano": curso["ano"],
+        "doi": curso["doi"], "doi_todas_as_versoes": curso["doi_conceito"], "site": curso["site"], "repositorio": curso["repositorio"],
         "lingua": "pt-PT", "tipo": "Recurso educativo aberto (quatro módulos, exemplos de código, guia do docente)",
         "licencas": {"conteudos": "CC-BY-SA-4.0", "codigo": "MIT"}, "origem": curso["origem"],
         "modulos": [{"numero": m["num"], "titulo": m["titulo"], "tipo": m["tipo"], "duracao": m["duracao"],

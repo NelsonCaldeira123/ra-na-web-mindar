@@ -20,6 +20,10 @@ CURSO = {
     "descricao": "Quatro módulos para criar experiências de realidade aumentada que abrem no navegador do telemóvel a partir de um cartaz: os conceitos, o primeiro alvo, modelos 3D com animação e interação, e a publicação com cuidado pelo desempenho, pela privacidade, pela acessibilidade e pelos direitos de autor.",
     "versao": "1.0",
     "ano": "2026",
+    "doi": "10.5281/zenodo.24867789",
+    "doi_conceito": "10.5281/zenodo.24867788",
+    "site": "https://nelsoncaldeira123.github.io/ra-na-web-mindar/",
+    "repositorio": "https://github.com/NelsonCaldeira123/ra-na-web-mindar",
     "autores": [
         {"nome": "Armando Almeida", "apelido": "Almeida", "iniciais": "A."},
         {"nome": "Lara Rocha", "apelido": "Rocha", "iniciais": "L."},

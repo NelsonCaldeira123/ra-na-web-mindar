@@ -1,5 +1,7 @@
 # Realidade aumentada na Web com MindAR: do cartaz impresso ao telemóvel, sem instalar nada
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24867788.svg)](https://doi.org/10.5281/zenodo.24867788)
+
 **Ver em linha:** https://nelsoncaldeira123.github.io/ra-na-web-mindar/
 
 Recurso educativo aberto (REA) com quatro módulos sobre realidade aumentada na Web: experiências que abrem no navegador do telemóvel a partir de um cartaz, sem instalar nenhuma aplicação, feitas com A-Frame e MindAR.
@@ -8,6 +10,8 @@ Recurso educativo aberto (REA) com quatro módulos sobre realidade aumentada na 
 - **Versão:** 1.0 (2026)
 - **Língua:** português (Portugal)
 - **Licenças:** textos, esquemas, cartaz, modelo e som em CC BY-SA 4.0; código em MIT (ver `LICENCA.md`)
+- **Zenodo:** versão 1.0 em https://doi.org/10.5281/zenodo.24867789; todas as versões em https://doi.org/10.5281/zenodo.24867788
+- **Repositório:** https://github.com/NelsonCaldeira123/ra-na-web-mindar
 
 ## Como usar
 
@@ -50,4 +54,4 @@ python3 construir/gerar.py
 
 ## Como citar
 
-Almeida, A., Rocha, L., & Caldeira, N. (2026). *Realidade aumentada na Web com MindAR: do cartaz impresso ao telemóvel, sem instalar nada* (Versão 1.0) [Recurso educativo aberto].
+Almeida, A., Rocha, L., & Caldeira, N. (2026). *Realidade aumentada na Web com MindAR: do cartaz impresso ao telemóvel, sem instalar nada* (Versão 1.0) [Recurso educativo aberto]. <a href="https://doi.org/10.5281/zenodo.24867789">https://doi.org/10.5281/zenodo.24867789</a>
