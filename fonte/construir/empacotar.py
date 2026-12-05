@@ -8,7 +8,7 @@ Realidade aumentada na Web com MindAR: cria os dois pacotes de distribuição a 
 Uso:  python fonte/construir/empacotar.py [pasta_de_destino]
       Sem argumento, os pacotes ficam ao lado da pasta do recurso.
 
-Código: licença MIT (c) 2026 Armando Almeida, Lara Rocha e Nelson Caldeira.
+Código: licença MIT (c) 2026 Nelson Caldeira, Armando Almeida e Lara Rocha.
 """
 import json
 import sys

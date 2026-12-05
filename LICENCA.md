@@ -2,13 +2,13 @@
 
 ## Conteúdos: CC BY-SA 4.0
 
-Os textos, os esquemas, as capturas, o cartaz (`exemplos/alvo/cartaz.png`), o modelo (`exemplos/modelos/pavilhao.glb`) e o som (`exemplos/sons/sino.mp3`) de *Realidade aumentada na Web com MindAR: do cartaz impresso ao telemóvel, sem instalar nada* (c) 2026 Armando Almeida, Lara Rocha, Nelson Caldeira estão licenciados com a Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional: https://creativecommons.org/licenses/by-sa/4.0/deed.pt
+Os textos, os esquemas, as capturas, o cartaz (`exemplos/alvo/cartaz.png`), o modelo (`exemplos/modelos/pavilhao.glb`) e o som (`exemplos/sons/sino.mp3`) de *Realidade aumentada na Web com MindAR: do cartaz impresso ao telemóvel, sem instalar nada* (c) 2026 Nelson Caldeira, Armando Almeida, Lara Rocha estão licenciados com a Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional: https://creativecommons.org/licenses/by-sa/4.0/deed.pt
 
 ## Código: MIT
 
 O código dos exemplos, destas páginas (`js/`, `css/`) e dos programas em `fonte/`:
 
-Copyright (c) 2026 Armando Almeida, Lara Rocha, Nelson Caldeira
+Copyright (c) 2026 Nelson Caldeira, Armando Almeida, Lara Rocha
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 

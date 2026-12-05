@@ -8,13 +8,13 @@ repository-code: "https://github.com/NelsonCaldeira123/ra-na-web-mindar"
 type: software
 license: CC-BY-SA-4.0
 authors:
+  - family-names: Caldeira
+    given-names: Nelson
+    orcid: "https://orcid.org/0009-0009-3788-9943"
   - family-names: Almeida
     given-names: Armando
   - family-names: Rocha
     given-names: Lara
-  - family-names: Caldeira
-    given-names: Nelson
-    orcid: "https://orcid.org/0009-0009-3788-9943"
 keywords:
   - recursos educativos abertos
   - realidade aumentada

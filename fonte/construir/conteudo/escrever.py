@@ -25,9 +25,9 @@ CURSO = {
     "site": "https://nelsoncaldeira123.github.io/ra-na-web-mindar/",
     "repositorio": "https://github.com/NelsonCaldeira123/ra-na-web-mindar",
     "autores": [
+        {"nome": "Nelson Caldeira", "apelido": "Caldeira", "iniciais": "N.", "orcid": "0009-0009-3788-9943"},
         {"nome": "Armando Almeida", "apelido": "Almeida", "iniciais": "A."},
         {"nome": "Lara Rocha", "apelido": "Rocha", "iniciais": "L."},
-        {"nome": "Nelson Caldeira", "apelido": "Caldeira", "iniciais": "N.", "orcid": "0009-0009-3788-9943"},
     ],
     "origem": "Microcredencial em realidade expandida na Web (WebXR com MindAR), concebida no Mestrado em Inovação Pedagógica em Ambientes Digitais da Universidade de Portalegre",
     "modulos": [
