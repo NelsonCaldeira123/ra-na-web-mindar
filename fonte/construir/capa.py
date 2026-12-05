@@ -28,7 +28,7 @@ h1 span{background:linear-gradient(90deg,#a78bfa,#2dd4bf);-webkit-background-cli
 <div class="tel"><img src="ex2.webp"></div>
 <div class="texto"><div class="k">Recurso educativo aberto</div>
 <h1>Realidade aumentada<br><span>na Web com MindAR</span></h1>
-<div class="s">Do cartaz impresso ao telemóvel, sem instalar nada.</div></div>
+<div class="s">Do cartaz impresso ao smartphone, sem instalar nada.</div></div>
 </body></html>"""
 CAPA = dict(W=2400, H=800, g1="900px 600px", g2="800px 500px", q=64, tx=300, ty=236, tw=1300, fk=28, fh=112, m1=18, m2=22, fs=38,
             cx=1640, cy=190, cw=300, px=1790, py=130, pw=400, ph=540, pr=48, pp=14, ir=36)

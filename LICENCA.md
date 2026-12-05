@@ -2,7 +2,7 @@
 
 ## Conteúdos: CC BY-SA 4.0
 
-Os textos, os esquemas, as capturas, o cartaz (`exemplos/alvo/cartaz.png`), o modelo (`exemplos/modelos/pavilhao.glb`) e o som (`exemplos/sons/sino.mp3`) de *Realidade aumentada na Web com MindAR: do cartaz impresso ao telemóvel, sem instalar nada* (c) 2026 Nelson Caldeira, Armando Almeida, Lara Rocha estão licenciados com a Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional: https://creativecommons.org/licenses/by-sa/4.0/deed.pt
+Os textos, os esquemas, as capturas, o cartaz (`exemplos/alvo/cartaz.png`), o modelo (`exemplos/modelos/pavilhao.glb`) e o som (`exemplos/sons/sino.mp3`) de *Realidade aumentada na Web com MindAR: do cartaz impresso ao smartphone, sem instalar nada* (c) 2026 Nelson Caldeira, Armando Almeida, Lara Rocha estão licenciados com a Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional: https://creativecommons.org/licenses/by-sa/4.0/deed.pt
 
 ## Código: MIT
 

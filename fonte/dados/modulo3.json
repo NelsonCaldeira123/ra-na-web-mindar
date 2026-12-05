@@ -204,7 +204,7 @@
       {
        "t": "p",
        "cls": "",
-       "html": "Cada megabyte é tempo de espera num telemóvel com rede móvel, e a meta é ver a primeira imagem em RA em menos de 5 segundos. Valores de referência para uma experiência com um modelo:"
+       "html": "Cada megabyte é tempo de espera num smartphone com rede móvel, e a meta é ver a primeira imagem em RA em menos de 5 segundos. Valores de referência para uma experiência com um modelo:"
       },
       {
        "t": "tabela",
@@ -701,7 +701,7 @@
       {
        "t": "caixa",
        "tipo": "nota",
-       "html": "Teste no telemóvel, com rede móvel e não com Wi-Fi, e cronometre quanto tempo demora até à primeira imagem em RA."
+       "html": "Teste no smartphone, com rede móvel e não com Wi-Fi, e cronometre quanto tempo demora até à primeira imagem em RA."
       }
      ],
      "notas": "",

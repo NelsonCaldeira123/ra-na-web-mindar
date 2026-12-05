@@ -88,7 +88,7 @@
     "O código da cena"
    ],
    "c": 1,
-   "r": "O compilador analisa a imagem uma vez; no telemóvel, o MindAR só compara o vídeo com esses pontos."
+   "r": "O compilador analisa a imagem uma vez; no smartphone, o MindAR só compara o vídeo com esses pontos."
   },
   {
    "p": "No MindAR, qual é a largura do alvo nas unidades da cena?",
@@ -96,7 +96,7 @@
     "A largura em píxeis da imagem",
     "1",
     "21 cm",
-    "Depende do telemóvel"
+    "Depende do smartphone"
    ],
    "c": 1,
    "r": "A largura mede sempre 1 e a altura segue a proporção da imagem (1,4 para 1000 × 1400)."
@@ -124,7 +124,7 @@
    "r": "O MindAR calcula a posição do cartaz em relação à câmara e move o elemento do alvo."
   },
   {
-   "p": "A página abre no telemóvel por http://192.168.1.20:8000 mas a câmara não liga. O que resolve?",
+   "p": "A página abre no smartphone por http://192.168.1.20:8000 mas a câmara não liga. O que resolve?",
    "o": [
     "Mudar de navegador",
     "Servir a página por HTTPS",
@@ -163,7 +163,7 @@
    "o": [
     "Porque reduz mais",
     "Porque o A-Frame lê o resultado sem descodificador e sem pedidos a outros servidores",
-    "Porque o Draco não funciona em telemóveis",
+    "Porque o Draco não funciona em smartphones",
     "Porque o quantize também comprime as texturas"
    ],
    "c": 1,
@@ -216,7 +216,7 @@
    "r": "Permite explicar primeiro e pedir a câmara depois, num gesto da pessoa."
   },
   {
-   "p": "Qual é a meta de tempo até à primeira imagem em RA num telemóvel de gama média?",
+   "p": "Qual é a meta de tempo até à primeira imagem em RA num smartphone de gama média?",
    "o": [
     "Menos de 1 s",
     "Menos de 5 s",

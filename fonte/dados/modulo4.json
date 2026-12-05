@@ -16,7 +16,7 @@
       {
        "t": "p",
        "cls": "sub",
-       "html": "Uma experiência que funciona na secretária ainda não está pronta para o público. Este módulo trata do que falta: a página de entrada, o desempenho num telemóvel real, a privacidade, a acessibilidade, os direitos de autor e a pergunta que dá sentido a tudo, a de saber o que ganha o conteúdo por estar ancorado ao objeto."
+       "html": "Uma experiência que funciona na secretária ainda não está pronta para o público. Este módulo trata do que falta: a página de entrada, o desempenho num smartphone real, a privacidade, a acessibilidade, os direitos de autor e a pergunta que dá sentido a tudo, a de saber o que ganha o conteúdo por estar ancorado ao objeto."
       },
       {
        "t": "p",
@@ -228,7 +228,7 @@
       {
        "t": "p",
        "cls": "",
-       "html": "Três verificações que se fazem com o telemóvel na mão e as ferramentas de programador abertas."
+       "html": "Três verificações que se fazem com o smartphone na mão e as ferramentas de programador abertas."
       }
      ],
      "notas": "",
@@ -240,7 +240,7 @@
      "tipo": "passo",
      "oculto": false,
      "rotulo": "2.1 · Medição",
-     "titulo": "Desempenho num telemóvel real",
+     "titulo": "Desempenho num smartphone real",
      "checkpoint": true,
      "blocos": [
       {
@@ -298,7 +298,7 @@
       {
        "t": "caixa",
        "tipo": "certo",
-       "html": "Registou as três medidas no seu telemóvel, com a marca, o modelo e o navegador."
+       "html": "Registou as três medidas no seu smartphone, com a marca, o modelo e o navegador."
       }
      ],
      "notas": "",
@@ -660,7 +660,7 @@
       {
        "t": "p",
        "cls": "",
-       "html": "Volte à pergunta do Módulo 1. Um vídeo no telemóvel não precisa do cartaz; uma experiência de RA sim. Se o cartaz pudesse ser substituído por um botão “Ver vídeo” sem perda, a RA está a ser usada como efeito e não como meio."
+       "html": "Volte à pergunta do Módulo 1. Um vídeo no smartphone não precisa do cartaz; uma experiência de RA sim. Se o cartaz pudesse ser substituído por um botão “Ver vídeo” sem perda, a RA está a ser usada como efeito e não como meio."
       },
       {
        "t": "tabela",
@@ -686,7 +686,7 @@
          "cab": false,
          "cls": [],
          "celulas": [
-          "mover o telemóvel revela algo que um ângulo fixo esconde",
+          "mover o smartphone revela algo que um ângulo fixo esconde",
           "a pessoa vê sempre a mesma coisa, de frente"
          ]
         },
@@ -780,7 +780,7 @@
          "cls": [],
          "celulas": [
           "5. Vídeo de 30 a 60 segundos",
-          "Gravação do ecrã do telemóvel a usar a experiência"
+          "Gravação do ecrã do smartphone a usar a experiência"
          ]
         }
        ]

@@ -1,7 +1,7 @@
 """Páginas escritas à mão: início, guia do docente, README, LICENCA e metadados. Os dados vêm de dados/."""
 import json
 
-TITULO_LONGO = "Realidade aumentada na Web com MindAR: do cartaz impresso ao telemóvel, sem instalar nada"
+TITULO_LONGO = "Realidade aumentada na Web com MindAR: do cartaz impresso ao smartphone, sem instalar nada"
 
 
 def _tabela(rotulo, cab, linhas, primeira_cab=True):
@@ -66,7 +66,7 @@ def inicio(g, numeros):
         % (e(curso["titulo"]), e(curso["descricao"]), round(total_h)))
     out.append(
         '<section class="bloco" aria-labelledby="t-oque"><div class="conteudo"><h2 id="t-oque">O que é</h2>'
-        '<p class="lead">Uma experiência de realidade aumentada não precisa de uma aplicação. Basta um cartaz, um endereço e o navegador do telemóvel. '
+        '<p class="lead">Uma experiência de realidade aumentada não precisa de uma aplicação. Basta um cartaz, um endereço e o navegador do smartphone. '
         'Este recurso ensina a fazê-lo com duas bibliotecas abertas, o A-Frame e o MindAR, e a fazê-lo bem: rápido, sem enviar imagens da câmara a ninguém, '
         'com alternativas para quem não pode usar a câmara e com os direitos de autor em ordem.</p>'
         '<p class="estreito">Os quatro módulos vão dos conceitos ao projeto. Cada um tem passos curtos, pontos de verificação com a resposta escondida, '
@@ -90,7 +90,7 @@ def inicio(g, numeros):
     out.append('</div></div></section>\n')
     out.append('<section class="bloco" id="exemplos" aria-labelledby="t-ex"><div class="conteudo"><h2 id="t-ex">Os exemplos</h2>'
                '<p class="estreito">Os exemplos estão na pasta <code>exemplos/</code>, com as bibliotecas, o alvo, o modelo e o som. Não fazem pedidos a outros servidores. '
-               '<strong>Abra-os através de um servidor</strong> (<code>http://localhost</code> no computador ou HTTPS no telemóvel), '
+               '<strong>Abra-os através de um servidor</strong> (<code>http://localhost</code> no computador ou HTTPS no smartphone), '
                'como se explica no Módulo 2. Com duplo clique no ficheiro, o navegador bloqueia o carregamento do alvo e a experiência não arranca.</p><ul class="exemplos">')
     for href, rot, tit, txt in EXEMPLOS:
         out.append('<li class="cartao"><p class="rotulo">%s</p><h3><a href="%s" target="_blank" rel="noopener">%s</a></h3><p>%s</p></li>' % (rot, href, tit, txt))
@@ -101,8 +101,8 @@ def inicio(g, numeros):
         ["A-Frame", "1.8.0 (incluído em exemplos/vendor)", "Descrever a cena em HTML"],
         ["MindAR", "1.2.5 (incluído em exemplos/vendor)", "Rastreio de imagem e compilação de alvos"],
         ["Servidor local", "Python 3 (<code>python -m http.server</code>) ou a extensão Live Server do VS Code", "Testar no computador"],
-        ["Alojamento com HTTPS", "GitHub Pages, Netlify ou o servidor da instituição", "Testar no telemóvel e publicar"],
-        ["Telemóvel", "Android com Chrome ou iPhone com Safari", "Módulos 1 a 4"],
+        ["Alojamento com HTTPS", "GitHub Pages, Netlify ou o servidor da instituição", "Testar no smartphone e publicar"],
+        ["Smartphone", "Android com Chrome ou iPhone com Safari", "Módulos 1 a 4"],
         ["Node.js (opcional)", "18 ou mais recente", "Otimizar modelos com o glTF Transform (Módulo 3)"],
     ]))
     out.append('</div></section>\n')
@@ -110,7 +110,7 @@ def inicio(g, numeros):
                '<p class="estreito">Os quatro exemplos e a ferramenta de compilação foram testados de forma automática no Chrome para Linux, com uma câmara simulada '
                '(uma fotografia do cartaz em perspetiva, em vez do vídeo de uma câmara real): em todos, o alvo foi encontrado e, nos Exemplos 3 e 4, o toque fez tocar o som. '
                'Nenhum exemplo fez pedidos a outros servidores. A ferramenta de compilação produziu um ficheiro <code>.mind</code> idêntico ao incluído.</p>'
-               '<p class="estreito"><strong>Ainda não foram testados em telemóveis reais.</strong> Antes de usar o recurso com uma turma, abra os exemplos publicados por HTTPS '
+               '<p class="estreito"><strong>Ainda não foram testados em smartphones reais.</strong> Antes de usar o recurso com uma turma, abra os exemplos publicados por HTTPS '
                'num Android e num iPhone. O guia do docente tem uma lista de verificação.</p>'
                '<p class="estreito">As páginas do recurso foram verificadas com o axe-core (acessibilidade) e com o validador de HTML do W3C, e lidas num ecrã de 390 píxeis de largura.</p>'
                '</div></section>\n')
@@ -132,7 +132,7 @@ def inicio(g, numeros):
     out.append('<h3>Critérios de qualidade</h3><p class="estreito">Como o recurso responde aos sete critérios de qualidade para REA trabalhados na unidade curricular <i>Recursos Educativos Digitais</i>. É uma autoavaliação dos autores, não uma revisão independente.</p>')
     out.append(_tabela("Critérios de qualidade", ["Critério", "Como o recurso responde"], [
         ["Clareza e rigor conceptual", "Conceitos apoiados em fontes académicas indicadas; afirmações técnicas confirmadas em testes; estado de compatibilidade dos navegadores datado."],
-        ["Acessibilidade e usabilidade", "Navegação por teclado, texto alternativo nas imagens e estados anunciados a leitores de ecrã; páginas verificadas com o axe-core; funciona no computador e no telemóvel, sem instalação nem conta."],
+        ["Acessibilidade e usabilidade", "Navegação por teclado, texto alternativo nas imagens e estados anunciados a leitores de ecrã; páginas verificadas com o axe-core; funciona no computador e no smartphone, sem instalação nem conta."],
         ["Interatividade e envolvimento", "Exemplos de realidade aumentada que o estudante experimenta e altera; pontos de verificação; autoavaliação com retorno imediato; desafios sobre imagens e modelos seus."],
         ["Alinhamento com os objetivos pedagógicos", "Cada módulo abre com os objetivos e fecha com uma evidência; a correspondência está no guia do docente."],
         ["Licenciamento claro e aberto", "CC BY-SA 4.0 nos conteúdos e MIT no código, indicadas em todas as páginas; os avisos de licença das bibliotecas vão incluídos."],
@@ -189,7 +189,7 @@ def guia(g, numeros):
                'Módulo 1: fórum com a matriz de casos. Módulo 2: entrega do endereço. Módulo 3: entrega do desafio com medições. Módulo 4: projeto final com rubrica. '
                'Uma sessão síncrona no início do Módulo 2 resolve a maior parte dos problemas de servidor e de HTTPS.</p></li>'
                '<li class="cartao cartao-b"><h3>Sala de aula</h3><p>Módulo 1 numa aula teórico-prática de 3 horas, com os exercícios em pares. Módulos 2 e 3 em laboratório (duas sessões de 3 a 4 horas cada), '
-               'com o docente a publicar os exemplos num endereço HTTPS da instituição para os estudantes testarem no telemóvel desde o início. Módulo 4 como projeto, com apresentação.</p></li>'
+               'com o docente a publicar os exemplos num endereço HTTPS da instituição para os estudantes testarem no smartphone desde o início. Módulo 4 como projeto, com apresentação.</p></li>'
                '</ul></div></section>\n')
 
     out.append(sec(4, "Pistas para a discussão"))
@@ -199,7 +199,7 @@ def guia(g, numeros):
                '<li><strong>Módulo 2.</strong> Que imagens do vosso contexto (manuais, cartazes, embalagens, obras) dariam bons alvos? Quais dariam maus alvos, e o que fariam para os melhorar?</li>'
                '<li><strong>Módulo 3.</strong> Que modelo escolheram, de onde veio e que licença tem? Quanto pesava antes e depois de otimizado?</li>'
                '<li><strong>Módulo 4.</strong> O que ganha a vossa experiência por estar ancorada? Conseguem imaginar a mesma ideia sem RA? Seria pior, e em quê?</li>'
-               '<li><strong>Módulo 4.</strong> A página diz que as imagens não saem do telemóvel. Como o provaram?</li>'
+               '<li><strong>Módulo 4.</strong> A página diz que as imagens não saem do smartphone. Como o provaram?</li>'
                '</ul></div></section>\n')
 
     out.append(sec(5, "Rubrica do projeto final"))
@@ -219,7 +219,7 @@ def guia(g, numeros):
                '<li><strong>Rosto em vez de imagem.</strong> O MindAR também faz rastreio facial (<code>mindar-face</code>), útil para máscaras e adereços.</li>'
                '<li><strong>Sem marcadores.</strong> Em Android, a sessão <code>immersive-ar</code> da WebXR Device API pousa objetos no chão. Fica de fora quem usa iPhone.</li>'
                '<li><strong>Património.</strong> Use reproduções autorizadas de obras do acervo local como alvos. O Módulo 4 trata das autorizações.</li>'
-               '<li><strong>Turmas sem telemóvel para todos.</strong> Os Módulos 2 e 3 fazem-se com a webcam do computador; o telemóvel pode ser partilhado no teste final.</li>'
+               '<li><strong>Turmas sem smartphone para todos.</strong> Os Módulos 2 e 3 fazem-se com a webcam do computador; o smartphone pode ser partilhado no teste final.</li>'
                '</ul></div></section>\n')
 
     out.append(sec(7, "Numa plataforma"))
@@ -238,7 +238,7 @@ def guia(g, numeros):
         ["Feedback e adaptação", "Pontos de verificação com resposta escondida; autoavaliação comentada; desafios abertos ao contexto do estudante."],
         ["Motivação", "Resultado visível desde o Módulo 2; o estudante trabalha sobre imagens e modelos seus."],
         ["Apresentação", "Passos curtos; código com números de linha e explicação em tabela; capturas dos exemplos a funcionar."],
-        ["Usabilidade da interação", "Funciona sem instalação e sem conta; modo passo a passo; andamento guardado; computador e telemóvel."],
+        ["Usabilidade da interação", "Funciona sem instalação e sem conta; modo passo a passo; andamento guardado; computador e smartphone."],
         ["Acessibilidade", "Navegação por teclado, texto alternativo, estados anunciados a leitores de ecrã; os exemplos usam mensagens HTML acessíveis e o Exemplo 4 oferece uma alternativa sem câmara."],
         ["Reutilização", "Licenças abertas; dados separados do código; geradores e fontes incluídos em <code>fonte/</code>; exemplos autónomos."],
         ["Conformidade com normas", "HTML validado; metadados schema.org; pacote SCORM 1.2; exemplos baseados em normas abertas (glTF, HTTPS, getUserMedia)."],
@@ -247,7 +247,7 @@ def guia(g, numeros):
 
     out.append(sec(9, "Limitações"))
     out.append('<ul class="estreito">'
-               '<li>Os exemplos foram testados com uma câmara simulada num navegador sem ecrã, e não em telemóveis reais. Teste-os antes da primeira utilização.</li>'
+               '<li>Os exemplos foram testados com uma câmara simulada num navegador sem ecrã, e não em smartphones reais. Teste-os antes da primeira utilização.</li>'
                '<li>O estado de compatibilidade dos navegadores (em particular o Safari e a WebXR Device API) é o de novembro de 2026 e muda depressa.</li>'
                '<li>O MindAR 1.2.5 é mantido por um pequeno grupo de programadores; a escolha de uma biblioteca aberta reduz, mas não elimina, o risco de abandono.</li>'
                '<li>O rastreio de imagem precisa de luz razoável e de alvos com textura; em espaços escuros ou com reflexos, a experiência degrada-se.</li>'
@@ -279,11 +279,11 @@ def textos(g, numeros):
 
 [![DOI](https://zenodo.org/badge/DOI/%(doi_conceito)s.svg)](https://doi.org/%(doi_conceito)s)
 
-![Realidade aumentada na Web com MindAR: do cartaz impresso ao telemóvel, sem instalar nada](media/capa-rea-v2.jpg)
+![Realidade aumentada na Web com MindAR: do cartaz impresso ao smartphone, sem instalar nada](media/capa-rea-v2.jpg)
 
 **Ver em linha:** %(site)s
 
-Recurso educativo aberto (REA) com quatro módulos sobre realidade aumentada na Web: experiências que abrem no navegador do telemóvel a partir de um cartaz, sem instalar nenhuma aplicação, feitas com A-Frame e MindAR.
+Recurso educativo aberto (REA) com quatro módulos sobre realidade aumentada na Web: experiências que abrem no navegador do smartphone a partir de um cartaz, sem instalar nenhuma aplicação, feitas com A-Frame e MindAR.
 
 - **Autores:** %(autores)s
 - **Versão:** %(versao)s (%(ano)s)
@@ -296,7 +296,7 @@ Recurso educativo aberto (REA) com quatro módulos sobre realidade aumentada na 
 
 Descomprima a pasta e abra `index.html` num navegador. Para ler o recurso não precisa de internet nem de instalar nada.
 
-Os exemplos **têm de ser abertos através de um servidor**, porque o navegador bloqueia o carregamento do alvo e dos modelos quando a página é aberta com duplo clique, e porque a câmara exige HTTPS fora de `localhost`: no computador, na pasta do recurso, `python -m http.server 8000` e depois `http://localhost:8000/exemplos/`; no telemóvel, publique a pasta num alojamento com HTTPS (o Módulo 2 explica como, com o GitHub Pages).
+Os exemplos **têm de ser abertos através de um servidor**, porque o navegador bloqueia o carregamento do alvo e dos modelos quando a página é aberta com duplo clique, e porque a câmara exige HTTPS fora de `localhost`: no computador, na pasta do recurso, `python -m http.server 8000` e depois `http://localhost:8000/exemplos/`; no smartphone, publique a pasta num alojamento com HTTPS (o Módulo 2 explica como, com o GitHub Pages).
 
 Para uma plataforma como o Moodle, use o pacote `_SCORM12.zip` (SCORM 1.2).
 
@@ -330,7 +330,7 @@ python3 construir/gerar.py
 
 ## Versões
 
-- **1.0.1** (5 de dezembro de 2026): ordem dos autores e DOI na citação; ficha de planificação e critérios de qualidade na página inicial; correção da explicação sobre `file://` (o que falha é o carregamento do alvo, não a câmara); imagem de partilha.
+- **1.0.1** (5 de dezembro de 2026): “smartphone” em vez de “telemóvel” em todo o recurso, incluindo o título; ordem dos autores e DOI na citação; ficha de planificação e critérios de qualidade na página inicial; correção da explicação sobre `file://` (o que falha é o carregamento do alvo, não a câmara); imagem de partilha.
 - **1.0** (5 de dezembro de 2026): primeira versão (DOI 10.5281/zenodo.24867789).
 
 ## Como citar
@@ -370,6 +370,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
                      "passos": numeros[m["id"]]["total"], "pontos_de_controlo": numeros[m["id"]]["checkpoints"]} for m in curso["modulos"]],
         "dependencias": {"A-Frame": "1.8.0 (MIT)", "MindAR": "1.2.5 (MIT)"},
         "palavras_chave": ["recursos educativos abertos", "realidade aumentada", "WebXR", "WebAR", "MindAR", "A-Frame", "glTF", "privacidade", "acessibilidade"],
-        "verificacao": "Exemplos testados automaticamente em Chrome com câmara simulada; não testados em telemóveis reais.",
+        "verificacao": "Exemplos testados automaticamente em Chrome com câmara simulada; não testados em smartphones reais.",
     }, ensure_ascii=False, indent=1)
     return {"README.md": readme, "LICENCA.md": licenca, "metadados.json": meta}

@@ -1,8 +1,8 @@
 {
  "titulo": "Realidade aumentada na Web com MindAR",
  "curto": "RA na Web",
- "subtitulo": "Do cartaz impresso ao telemóvel, sem instalar nada",
- "descricao": "Quatro módulos para criar experiências de realidade aumentada que abrem no navegador do telemóvel a partir de um cartaz: os conceitos, o primeiro alvo, modelos 3D com animação e interação, e a publicação com cuidado pelo desempenho, pela privacidade, pela acessibilidade e pelos direitos de autor.",
+ "subtitulo": "Do cartaz impresso ao smartphone, sem instalar nada",
+ "descricao": "Quatro módulos para criar experiências de realidade aumentada que abrem no navegador do smartphone a partir de um cartaz: os conceitos, o primeiro alvo, modelos 3D com animação e interação, e a publicação com cuidado pelo desempenho, pela privacidade, pela acessibilidade e pelos direitos de autor.",
  "versao": "1.0.1",
  "ano": "2026",
  "doi": "10.5281/zenodo.24867788",
@@ -39,7 +39,7 @@
    "tipo": "Teórico-analítico",
    "precisa": [
     "Navegador",
-    "Telemóvel para os exercícios"
+    "Smartphone para os exercícios"
    ],
    "resumo": "O contínuo realidade-virtualidade, os critérios de Azuma, a Web imersiva e os seus modos, e a segurança e a privacidade da câmara no navegador."
   },
@@ -53,10 +53,10 @@
    "precisa": [
     "Editor de texto",
     "Python 3 ou Live Server",
-    "Webcam e telemóvel",
+    "Webcam e smartphone",
     "Conta GitHub"
    ],
-   "resumo": "Escolher e compilar um alvo, ler uma cena mínima linha a linha, testá-la com a webcam e publicá-la por HTTPS para o telemóvel."
+   "resumo": "Escolher e compilar um alvo, ler uma cena mínima linha a linha, testá-la com a webcam e publicá-la por HTTPS para o smartphone."
   },
   {
    "id": "modulo3",
@@ -81,7 +81,7 @@
    "tipo": "Projeto",
    "precisa": [
     "O resultado do Módulo 3",
-    "Telemóvel",
+    "Smartphone",
     "Ferramentas de programador"
    ],
    "resumo": "Página de entrada e consentimento, medições de desempenho, pedidos a terceiros, acessibilidade, licenças e declaração de IA, e o projeto final."

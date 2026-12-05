@@ -39,7 +39,7 @@ def modelo():
               "Metade da altura do cartaz é 0,7. 0,7 ÷ 2 = 0,35, por isso scale=\"0.35 0.35 0.35\"."),
         ], 20),
         passo("peso", "1.3 · Prática", "Pôr o modelo a dieta", [
-            P("Cada megabyte é tempo de espera num telemóvel com rede móvel, e a meta é ver a primeira imagem em RA em menos de 5 segundos. Valores de referência para uma experiência com um modelo:"),
+            P("Cada megabyte é tempo de espera num smartphone com rede móvel, e a meta é ver a primeira imagem em RA em menos de 5 segundos. Valores de referência para uma experiência com um modelo:"),
             T(["Medida", "Meta"], [
                 ["Tamanho do .glb", "Abaixo de 5 MB; idealmente abaixo de 2 MB"],
                 ["Triângulos", "Algumas dezenas de milhares, não milhões"],
@@ -121,7 +121,7 @@ def modelo():
                "Ponha-o no alvo do desafio do Módulo 2, de pé e com a escala certa.",
                "Acrescente uma animação contínua e uma resposta ao toque (animação, som ou ambas).",
                "Acrescente as mensagens de alvo encontrado e perdido, com instruções."], True),
-            C("nota", "Teste no telemóvel, com rede móvel e não com Wi-Fi, e cronometre quanto tempo demora até à primeira imagem em RA."),
+            C("nota", "Teste no smartphone, com rede móvel e não com Wi-Fi, e cronometre quanto tempo demora até à primeira imagem em RA."),
         ], 90, cp=True),
     ])
     return {"titulo": TITULO, "partes": [p0, p1, p2, p3]}
@@ -132,7 +132,7 @@ QUIZ = [
      "r": "Um único ficheiro significa um só pedido e nenhuma textura perdida ao copiar a pasta."},
     {"p": "Um modelo aparece deitado sobre o cartaz em vez de estar de pé. O que fazer?", "o": ["Aumentar a escala", "Rodar 90° em X num elemento pai", "Mudar a luz", "Compilar o alvo de novo"], "c": 1,
      "r": "O glTF tem Y para cima; no alvo, o eixo que sai do cartaz é o Z. A rotação de 90° em X alinha os dois."},
-    {"p": "Porque se usa --compress quantize em vez de Draco nos exemplos?", "o": ["Porque reduz mais", "Porque o A-Frame lê o resultado sem descodificador e sem pedidos a outros servidores", "Porque o Draco não funciona em telemóveis", "Porque o quantize também comprime as texturas"], "c": 1,
+    {"p": "Porque se usa --compress quantize em vez de Draco nos exemplos?", "o": ["Porque reduz mais", "Porque o A-Frame lê o resultado sem descodificador e sem pedidos a outros servidores", "Porque o Draco não funciona em smartphones", "Porque o quantize também comprime as texturas"], "c": 1,
      "r": "O descodificador Draco é descarregado, por omissão, de gstatic.com, o que é um pedido a terceiros."},
     {"p": "A animação com dur: 5 não se vê. Porquê?", "o": ["dur está em milissegundos", "Falta loop", "Falta startEvents", "O modelo não tem animação própria"], "c": 0,
      "r": "dur: 5 são 5 milissegundos. Para 5 segundos, dur: 5000."},

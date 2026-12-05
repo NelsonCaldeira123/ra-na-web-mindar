@@ -6,7 +6,7 @@ TITULO = "Publicar, avaliar e pensar a experiência"
 def modelo():
     p0 = parte("abertura", "", [
         capa("Publicar, avaliar e pensar a experiência",
-             "Uma experiência que funciona na secretária ainda não está pronta para o público. Este módulo trata do que falta: a página de entrada, o desempenho num telemóvel real, a privacidade, a acessibilidade, os direitos de autor e a pergunta que dá sentido a tudo, a de saber o que ganha o conteúdo por estar ancorado ao objeto.",
+             "Uma experiência que funciona na secretária ainda não está pronta para o público. Este módulo trata do que falta: a página de entrada, o desempenho num smartphone real, a privacidade, a acessibilidade, os direitos de autor e a pergunta que dá sentido a tudo, a de saber o que ganha o conteúdo por estar ancorado ao objeto.",
              "Módulo de projeto · termina com o projeto final"),
         passo("objetivos", "Antes de começar", "No fim deste módulo, é capaz de…", [
             L(["Criar uma página de entrada que explica o uso da câmara antes de a pedir e oferece uma alternativa a quem não a pode usar.",
@@ -41,15 +41,15 @@ def modelo():
         ], 20, cp=True),
     ])
     p2 = parte("avaliar", "Desempenho, pedidos a terceiros e acessibilidade, medidos e não adivinhados.", [
-        seccao("sec2", "Parte 2", "Avaliar", "Três verificações que se fazem com o telemóvel na mão e as ferramentas de programador abertas."),
-        passo("desempenho", "2.1 · Medição", "Desempenho num telemóvel real", [
+        seccao("sec2", "Parte 2", "Avaliar", "Três verificações que se fazem com o smartphone na mão e as ferramentas de programador abertas."),
+        passo("desempenho", "2.1 · Medição", "Desempenho num smartphone real", [
             T(["Medida", "Meta", "Como medir"], [
                 ["Tempo até à primeira imagem em RA", "Menos de 5 s", "O Exemplo 4 mostra-o no ecrã e na consola. Teste com rede móvel e com a cache limpa."],
                 ["Fluidez", "Mais de 30 fotogramas por segundo", "Acrescente o atributo <code>stats</code> à <code>a-scene</code>: aparece um painel com os fps. Retire-o antes de publicar."],
                 ["Peso total da página", "Abaixo de 10 MB", "Ferramentas de programador, separador <em>Network</em>, total transferido."]]),
             P("O que mais pesa nos exemplos são as bibliotecas (A-Frame com 1,3 MB e MindAR com 1,7 MB) e o alvo compilado (0,7 MB). O modelo e o som são quase nada. Num projeto real, costuma ser o contrário: um modelo com texturas grandes ultrapassa facilmente tudo o resto."),
             C("nota", "Se o conteúdo tremer, a documentação do MindAR indica dois parâmetros do filtro de estabilização, <code>filterMinCF</code> e <code>filterBeta</code>: baixá-los reduz o tremor, à custa de algum atraso quando o cartaz se move."),
-            C("certo", "Registou as três medidas no seu telemóvel, com a marca, o modelo e o navegador."),
+            C("certo", "Registou as três medidas no seu smartphone, com a marca, o modelo e o navegador."),
         ], 30, cp=True),
         passo("terceiros", "2.2 · Verificação", "Nenhum pedido a terceiros", [
             L(["Abra a experiência publicada no Chrome do computador e as ferramentas de programador (F12), separador <em>Network</em>.",
@@ -99,10 +99,10 @@ def modelo():
     p4 = parte("projeto", "A pergunta de fundo e o projeto que fecha o recurso.", [
         seccao("sec4", "Parte 4", "Pensar e entregar", "Uma experiência de RA tecnicamente perfeita pode não acrescentar nada ao objeto em que se apoia."),
         passo("ancorar", "4.1 · Reflexão", "O que ganha por estar ancorada?", [
-            P("Volte à pergunta do Módulo 1. Um vídeo no telemóvel não precisa do cartaz; uma experiência de RA sim. Se o cartaz pudesse ser substituído por um botão “Ver vídeo” sem perda, a RA está a ser usada como efeito e não como meio."),
+            P("Volte à pergunta do Módulo 1. Um vídeo no smartphone não precisa do cartaz; uma experiência de RA sim. Se o cartaz pudesse ser substituído por um botão “Ver vídeo” sem perda, a RA está a ser usada como efeito e não como meio."),
             T(["A ancoragem acrescenta quando…", "A ancoragem é decorativa quando…"], [
                 ["o conteúdo virtual se relaciona com um ponto preciso do objeto (esta coluna, este motivo da tapeçaria)", "o conteúdo podia aparecer em qualquer sítio do ecrã"],
-                ["mover o telemóvel revela algo que um ângulo fixo esconde", "a pessoa vê sempre a mesma coisa, de frente"],
+                ["mover o smartphone revela algo que um ângulo fixo esconde", "a pessoa vê sempre a mesma coisa, de frente"],
                 ["o objeto físico continua a ser o centro da atenção", "o objeto serve só de interruptor e deixa de ser olhado"],
                 ["o lugar onde o objeto está faz parte do significado", "a experiência seria igual em casa, com o cartaz no ecrã"]]),
             V("Uma tapeçaria num museu tem um alvo que abre um vídeo de dois minutos sobre a história da manufatura, a ocupar o ecrã todo. É um bom uso da RA?",
@@ -115,7 +115,7 @@ def modelo():
                 ["2. Alvo para imprimir", "PDF ou PNG, com instruções e o endereço ou código QR"],
                 ["3. Pasta do projeto", "Código, alvo, modelos, sons, licenças (ZIP ou repositório)"],
                 ["4. Relatório curto (2 a 3 páginas)", "Contexto e público; o que ganha por estar ancorada; medições (tempo até à RA, fps, peso, dispositivo); verificação de pedidos a terceiros; revisão de acessibilidade; créditos e licenças; declaração de IA"],
-                ["5. Vídeo de 30 a 60 segundos", "Gravação do ecrã do telemóvel a usar a experiência"]]),
+                ["5. Vídeo de 30 a 60 segundos", "Gravação do ecrã do smartphone a usar a experiência"]]),
             T(["Critério", "Peso", "Muito bom"], [
                 ["Funcionamento", "25 %", "O alvo é reconhecido depressa, o registo é estável, a interação responde sempre"],
                 ["Pertinência da ancoragem", "25 %", "O conteúdo só faz sentido sobre aquele objeto e a reflexão mostra-o com argumentos"],
@@ -131,7 +131,7 @@ def modelo():
 QUIZ = [
     {"p": "Para que serve autoStart: false no componente mindar-image?", "o": ["Para a cena carregar mais depressa", "Para a câmara só ligar quando o código chamar start(), por exemplo depois de um clique", "Para desligar o som", "Para funcionar sem alvo"], "c": 1,
      "r": "Permite explicar primeiro e pedir a câmara depois, num gesto da pessoa."},
-    {"p": "Qual é a meta de tempo até à primeira imagem em RA num telemóvel de gama média?", "o": ["Menos de 1 s", "Menos de 5 s", "Menos de 15 s", "Menos de 30 s"], "c": 1,
+    {"p": "Qual é a meta de tempo até à primeira imagem em RA num smartphone de gama média?", "o": ["Menos de 1 s", "Menos de 5 s", "Menos de 15 s", "Menos de 30 s"], "c": 1,
      "r": "Acima disso, uma parte do público desiste antes de ver o conteúdo."},
     {"p": "No separador Network aparece um pedido a www.gstatic.com. De onde vem, provavelmente?", "o": ["Do MindAR", "Do descodificador Draco que o A-Frame vai buscar", "Do GitHub Pages", "Do pedido de câmara"], "c": 1,
      "r": "O A-Frame vai buscar o descodificador Draco a gstatic.com quando o modelo usa essa compressão."},

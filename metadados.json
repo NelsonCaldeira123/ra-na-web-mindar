@@ -1,5 +1,5 @@
 {
- "titulo": "Realidade aumentada na Web com MindAR: do cartaz impresso ao telemóvel, sem instalar nada",
+ "titulo": "Realidade aumentada na Web com MindAR: do cartaz impresso ao smartphone, sem instalar nada",
  "autores": [
   "Nelson Caldeira",
   "Armando Almeida",
@@ -67,5 +67,5 @@
   "privacidade",
   "acessibilidade"
  ],
- "verificacao": "Exemplos testados automaticamente em Chrome com câmara simulada; não testados em telemóveis reais."
+ "verificacao": "Exemplos testados automaticamente em Chrome com câmara simulada; não testados em smartphones reais."
 }

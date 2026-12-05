@@ -53,7 +53,7 @@ def modelo():
                 ["Filme com efeitos visuais 3D", "Sim", "Não (pré-renderizado)", "Sim", "Não"],
                 ["Fotografia ou vídeo 360°", "Não (espaço pré-captado)", "Sim (roda a vista)", "Não", "Não"],
                 ["Texto ou ícones colados ao ecrã sobre o vídeo da câmara", "Sim", "Sim", "Não", "Não"],
-                ["Modelo 3D que fica fixo sobre um cartaz enquanto o telemóvel se move", "Sim", "Sim", "Sim", "Sim"]]),
+                ["Modelo 3D que fica fixo sobre um cartaz enquanto o smartphone se move", "Sim", "Sim", "Sim", "Sim"]]),
             P("O terceiro critério é o que mais vezes falha, e é o que o rastreio de imagem do Módulo 2 resolve: é o rastreio que mantém o conteúdo preso ao objeto físico."),
             V("Um filtro de selfie com orelhas que acompanham a cabeça cumpre os três critérios? Porquê?",
               "Sim. Combina orelhas virtuais com o vídeo real, responde em tempo real e tem registo 3D, porque o rastreio facial mantém as orelhas alinhadas com a cabeça. É RA de rosto; o formato selfie não a exclui."),
@@ -76,11 +76,11 @@ def modelo():
         passo("seguranca", "2.2 · Conceito", "Segurança, permissões e privacidade", [
             L(["<strong>Contexto seguro.</strong> A câmara (getUserMedia) e os sensores de movimento só funcionam em páginas servidas por HTTPS ou em localhost. Uma página em HTTP simples não consegue pedir a câmara. Abrir o ficheiro com duplo clique (file://) também não serve, por outra razão: o navegador bloqueia o carregamento do alvo e dos modelos.",
                "<strong>Consentimento explícito.</strong> O navegador mostra sempre um pedido de permissão; nenhuma página liga a câmara em silêncio. Quem recusa fica sem experiência, por isso a página deve explicar para que serve a câmara antes de a pedir.",
-               "<strong>Processamento local.</strong> Com A-Frame e MindAR, as imagens da câmara são processadas na memória e na placa gráfica do telemóvel e não são enviadas para nenhum servidor. É a privacidade desde a conceção e por defeito (RGPD, art. 25.º).",
+               "<strong>Processamento local.</strong> Com A-Frame e MindAR, as imagens da câmara são processadas na memória e na placa gráfica do smartphone e não são enviadas para nenhum servidor. É a privacidade desde a conceção e por defeito (RGPD, art. 25.º).",
                "<strong>A garantia tem condições.</strong> Só vale se a página não fizer mais nada com o vídeo. Um serviço de estatísticas, um tipo de letra de terceiros ou uma biblioteca numa CDN fazem pedidos a outros servidores e expõem o endereço IP de quem usa.",
-               "<strong>Desempenho.</strong> O código corre no ambiente isolado do navegador, com menos memória do que uma aplicação nativa. Duas metas para um telemóvel de gama média: mais de 30 fotogramas por segundo e a primeira imagem em RA em menos de 5 segundos."]),
+               "<strong>Desempenho.</strong> O código corre no ambiente isolado do navegador, com menos memória do que uma aplicação nativa. Duas metas para um smartphone de gama média: mais de 30 fotogramas por segundo e a primeira imagem em RA em menos de 5 segundos."]),
             C("certo", "Os exemplos deste recurso não fazem nenhum pedido a outros servidores: as bibliotecas, o modelo, o som e o alvo vão todos na pasta. Isso foi verificado no Módulo 4."),
-            V("O que acontece se abrir uma página de RA servida por HTTP simples num telemóvel?",
+            V("O que acontece se abrir uma página de RA servida por HTTP simples num smartphone?",
               "O navegador bloqueia o acesso à câmara fora de um contexto seguro, por isso a experiência não arranca ou mostra um erro."),
         ], 25),
         passo("dominios", "2.3 · Aplicação", "Onde a RA na Web faz sentido", [
@@ -95,7 +95,7 @@ def modelo():
     p3 = parte("pratica", "Dois exercícios para aplicar os conceitos em dispositivos reais.", [
         seccao("sec3", "Parte 3", "Pôr à prova", "Classificar experiências reais e diagnosticar o que o navegador permite."),
         passo("ex1", "Exercício 1", "Matriz de análise de três casos", [
-            P("Escolha e teste três experiências imersivas na Web: <strong>A</strong>, uma experiência de RV ou um ambiente 3D navegável; <strong>B</strong>, uma experiência de RA com rastreio de imagem ou de superfície; <strong>C</strong>, um caso de fronteira (vídeo 360°, visualizador de modelo 3D isolado ou sobreposição 2D). Teste pelo menos um no telemóvel."),
+            P("Escolha e teste três experiências imersivas na Web: <strong>A</strong>, uma experiência de RV ou um ambiente 3D navegável; <strong>B</strong>, uma experiência de RA com rastreio de imagem ou de superfície; <strong>C</strong>, um caso de fronteira (vídeo 360°, visualizador de modelo 3D isolado ou sobreposição 2D). Teste pelo menos um no smartphone."),
             P("Onde procurar: os <a href=\"https://immersive-web.github.io/webxr-samples/\">exemplos WebXR do W3C</a>, os <a href=\"https://hiukim.github.io/mind-ar-js-doc/examples/summary\">exemplos do MindAR</a> e os exemplos do <a href=\"https://aframe.io/\">A-Frame</a>."),
             T(["Campo", "O que registar"], [
                 ["a) Identificação e evidência", "Nome, endereço, data do teste, dispositivo e navegador, captura de ecrã"],
@@ -105,7 +105,7 @@ def modelo():
             C("nota", "O caso C vale pela discussão: escolha um em que a classificação seja discutível e assuma uma posição."),
         ], 90),
         passo("ex2", "Exercício 2", "Diagnóstico: o que o seu navegador permite", [
-            L(["No telemóvel, abra os exemplos WebXR do W3C e teste a amostra “Immersive AR Session”. Registe se aparece o botão para começar a sessão ou um aviso de funcionalidade não suportada.",
+            L(["No smartphone, abra os exemplos WebXR do W3C e teste a amostra “Immersive AR Session”. Registe se aparece o botão para começar a sessão ou um aviso de funcionalidade não suportada.",
                "Abra um exemplo de rastreio de imagem do MindAR (ou o Exemplo 1 deste recurso, no Módulo 2) e registe o texto exato do pedido de permissão da câmara, o cadeado ou o https:// na barra de endereços e o que a página mostra se recusar a permissão.",
                "No computador, instale uma extensão que emule a WebXR (Immersive Web Emulator, no Chrome ou no Edge), abra uma cena e mova o visor virtual no painel do emulador."], True),
             T(["Dispositivo e navegador", "Botão de AR ou aviso", "Pedido de câmara (texto)", "HTTPS visível", "Observações"], [["(preencher)", "", "", "", ""]]),

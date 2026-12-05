@@ -16,7 +16,7 @@
       {
        "t": "p",
        "cls": "sub",
-       "html": "Do cartaz impresso ao telemóvel: escolher uma boa imagem-alvo, compilá-la para o MindAR, escrever a primeira cena em A-Frame e pô-la a funcionar primeiro no computador e depois no telemóvel, por HTTPS."
+       "html": "Do cartaz impresso ao smartphone: escolher uma boa imagem-alvo, compilá-la para o MindAR, escrever a primeira cena em A-Frame e pô-la a funcionar primeiro no computador e depois no smartphone, por HTTPS."
       },
       {
        "t": "p",
@@ -44,7 +44,7 @@
         "Compilar a imagem num ficheiro <code>.mind</code>.",
         "Explicar, linha a linha, uma cena mínima de A-Frame com MindAR.",
         "Testar a cena no computador, com a webcam, através de um servidor local.",
-        "Publicar a cena por HTTPS e abri-la no telemóvel a partir de um código QR."
+        "Publicar a cena por HTTPS e abri-la no smartphone a partir de um código QR."
        ]
       },
       {
@@ -87,7 +87,7 @@
          "cab": false,
          "cls": [],
          "celulas": [
-          "Um computador com webcam e um telemóvel",
+          "Um computador com webcam e um smartphone",
           "Testar"
          ]
         },
@@ -419,20 +419,20 @@
   },
   {
    "id": "testar",
-   "descricao": "Servir a página, testar com a webcam e levar a cena para o telemóvel.",
+   "descricao": "Servir a página, testar com a webcam e levar a cena para o smartphone.",
    "passos": [
     {
      "id": "sec3",
      "tipo": "sec",
      "oculto": false,
      "rotulo": "Parte 3",
-     "titulo": "Testar e levar para o telemóvel",
+     "titulo": "Testar e levar para o smartphone",
      "checkpoint": false,
      "blocos": [
       {
        "t": "p",
        "cls": "",
-       "html": "A câmara só funciona num contexto seguro: localhost no computador, HTTPS no telemóvel."
+       "html": "A câmara só funciona num contexto seguro: localhost no computador, HTTPS no smartphone."
       }
      ],
      "notas": "",
@@ -469,7 +469,7 @@
        "ordenada": true,
        "itens": [
         "Aceite o pedido de acesso à câmara.",
-        "Mostre o cartaz à webcam, impresso ou aberto no ecrã do telemóvel (<code>alvo/cartaz.png</code>).",
+        "Mostre o cartaz à webcam, impresso ou aberto no ecrã do smartphone (<code>alvo/cartaz.png</code>).",
         "Mova o cartaz devagar: a caixa deve acompanhá-lo, de frente e de lado."
        ]
       },
@@ -494,17 +494,17 @@
      "desconhecidos": []
     },
     {
-     "id": "telemovel",
+     "id": "smartphone",
      "tipo": "passo",
      "oculto": false,
      "rotulo": "3.2 · Prática",
-     "titulo": "Publicar por HTTPS e abrir no telemóvel",
+     "titulo": "Publicar por HTTPS e abrir no smartphone",
      "checkpoint": true,
      "blocos": [
       {
        "t": "p",
        "cls": "",
-       "html": "No telemóvel, <code>localhost</code> é o próprio telemóvel, por isso é preciso pôr a pasta num servidor com HTTPS. O GitHub Pages é gratuito e chega para isto:"
+       "html": "No smartphone, <code>localhost</code> é o próprio smartphone, por isso é preciso pôr a pasta num servidor com HTTPS. O GitHub Pages é gratuito e chega para isto:"
       },
       {
        "t": "lista",
@@ -514,7 +514,7 @@
         "Carregue o conteúdo da pasta <code>exemplos/</code> com <em>Add file › Upload files</em>, mantendo as subpastas.",
         "Em <em>Settings › Pages</em>, escolha <em>Deploy from a branch</em>, o ramo <code>main</code> e a pasta <code>/ (root)</code>.",
         "Espere um ou dois minutos e abra <code>https://&lt;utilizador&gt;.github.io/ra-cartaz/exemplo-1-caixa.html</code>.",
-        "Gere um código QR para esse endereço e leia-o com o telemóvel."
+        "Gere um código QR para esse endereço e leia-o com o smartphone."
        ]
       },
       {
@@ -530,7 +530,7 @@
       {
        "t": "caixa",
        "tipo": "certo",
-       "html": "O endereço começa por <code>https://</code>, o telemóvel pede a câmara e a caixa aparece sobre o cartaz."
+       "html": "O endereço começa por <code>https://</code>, o smartphone pede a câmara e a caixa aparece sobre o cartaz."
       }
      ],
      "notas": "",
@@ -607,7 +607,7 @@
          "cab": false,
          "cls": [],
          "celulas": [
-          "Funciona no computador e não no telemóvel",
+          "Funciona no computador e não no smartphone",
           "Ficheiros em falta no servidor ou maiúsculas e minúsculas nos nomes",
           "Comparar as pastas e os nomes; o GitHub Pages distingue Cartaz.mind de cartaz.mind"
          ]
@@ -626,12 +626,12 @@
       {
        "t": "p",
        "cls": "",
-       "html": "Para ver os erros: no computador, abra as ferramentas de programador (F12) e o separador <em>Console</em>. No Android, ligue o telemóvel por USB e abra <code>chrome://inspect</code> no Chrome do computador."
+       "html": "Para ver os erros: no computador, abra as ferramentas de programador (F12) e o separador <em>Console</em>. No Android, ligue o smartphone por USB e abra <code>chrome://inspect</code> no Chrome do computador."
       },
       {
        "t": "verifica",
-       "pergunta": "A cena funciona em http://localhost:8000 no computador, mas não abre a câmara em http://192.168.1.20:8000 no telemóvel. Porquê?",
-       "resposta": "localhost é tratado como contexto seguro; um endereço IP da rede local por HTTP não é. O telemóvel bloqueia a câmara. A solução é servir por HTTPS."
+       "pergunta": "A cena funciona em http://localhost:8000 no computador, mas não abre a câmara em http://192.168.1.20:8000 no smartphone. Porquê?",
+       "resposta": "localhost é tratado como contexto seguro; um endereço IP da rede local por HTTP não é. O smartphone bloqueia a câmara. A solução é servir por HTTPS."
       }
      ],
      "notas": "",
@@ -654,7 +654,7 @@
         "Compile-a com a ferramenta incluída.",
         "Copie o Exemplo 1 para <code>meu-alvo.html</code>, mude o caminho do <code>.mind</code> e a proporção do plano (altura = altura da imagem ÷ largura).",
         "Ponha a caixa num ponto da imagem que tenha significado (sobre um título, uma personagem, um edifício).",
-        "Publique e teste no telemóvel."
+        "Publique e teste no smartphone."
        ]
       },
       {

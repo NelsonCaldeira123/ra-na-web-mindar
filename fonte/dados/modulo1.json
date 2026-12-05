@@ -255,7 +255,7 @@
          "cab": false,
          "cls": [],
          "celulas": [
-          "Modelo 3D que fica fixo sobre um cartaz enquanto o telemóvel se move",
+          "Modelo 3D que fica fixo sobre um cartaz enquanto o smartphone se move",
           "Sim",
           "Sim",
           "Sim",
@@ -401,9 +401,9 @@
        "itens": [
         "<strong>Contexto seguro.</strong> A câmara (getUserMedia) e os sensores de movimento só funcionam em páginas servidas por HTTPS ou em localhost. Uma página em HTTP simples não consegue pedir a câmara. Abrir o ficheiro com duplo clique (file://) também não serve, por outra razão: o navegador bloqueia o carregamento do alvo e dos modelos.",
         "<strong>Consentimento explícito.</strong> O navegador mostra sempre um pedido de permissão; nenhuma página liga a câmara em silêncio. Quem recusa fica sem experiência, por isso a página deve explicar para que serve a câmara antes de a pedir.",
-        "<strong>Processamento local.</strong> Com A-Frame e MindAR, as imagens da câmara são processadas na memória e na placa gráfica do telemóvel e não são enviadas para nenhum servidor. É a privacidade desde a conceção e por defeito (RGPD, art. 25.º).",
+        "<strong>Processamento local.</strong> Com A-Frame e MindAR, as imagens da câmara são processadas na memória e na placa gráfica do smartphone e não são enviadas para nenhum servidor. É a privacidade desde a conceção e por defeito (RGPD, art. 25.º).",
         "<strong>A garantia tem condições.</strong> Só vale se a página não fizer mais nada com o vídeo. Um serviço de estatísticas, um tipo de letra de terceiros ou uma biblioteca numa CDN fazem pedidos a outros servidores e expõem o endereço IP de quem usa.",
-        "<strong>Desempenho.</strong> O código corre no ambiente isolado do navegador, com menos memória do que uma aplicação nativa. Duas metas para um telemóvel de gama média: mais de 30 fotogramas por segundo e a primeira imagem em RA em menos de 5 segundos."
+        "<strong>Desempenho.</strong> O código corre no ambiente isolado do navegador, com menos memória do que uma aplicação nativa. Duas metas para um smartphone de gama média: mais de 30 fotogramas por segundo e a primeira imagem em RA em menos de 5 segundos."
        ]
       },
       {
@@ -413,7 +413,7 @@
       },
       {
        "t": "verifica",
-       "pergunta": "O que acontece se abrir uma página de RA servida por HTTP simples num telemóvel?",
+       "pergunta": "O que acontece se abrir uma página de RA servida por HTTP simples num smartphone?",
        "resposta": "O navegador bloqueia o acesso à câmara fora de um contexto seguro, por isso a experiência não arranca ou mostra um erro."
       }
      ],
@@ -488,7 +488,7 @@
       {
        "t": "p",
        "cls": "",
-       "html": "Escolha e teste três experiências imersivas na Web: <strong>A</strong>, uma experiência de RV ou um ambiente 3D navegável; <strong>B</strong>, uma experiência de RA com rastreio de imagem ou de superfície; <strong>C</strong>, um caso de fronteira (vídeo 360°, visualizador de modelo 3D isolado ou sobreposição 2D). Teste pelo menos um no telemóvel."
+       "html": "Escolha e teste três experiências imersivas na Web: <strong>A</strong>, uma experiência de RV ou um ambiente 3D navegável; <strong>B</strong>, uma experiência de RA com rastreio de imagem ou de superfície; <strong>C</strong>, um caso de fronteira (vídeo 360°, visualizador de modelo 3D isolado ou sobreposição 2D). Teste pelo menos um no smartphone."
       },
       {
        "t": "p",
@@ -563,7 +563,7 @@
        "t": "lista",
        "ordenada": true,
        "itens": [
-        "No telemóvel, abra os exemplos WebXR do W3C e teste a amostra “Immersive AR Session”. Registe se aparece o botão para começar a sessão ou um aviso de funcionalidade não suportada.",
+        "No smartphone, abra os exemplos WebXR do W3C e teste a amostra “Immersive AR Session”. Registe se aparece o botão para começar a sessão ou um aviso de funcionalidade não suportada.",
         "Abra um exemplo de rastreio de imagem do MindAR (ou o Exemplo 1 deste recurso, no Módulo 2) e registe o texto exato do pedido de permissão da câmara, o cadeado ou o https:// na barra de endereços e o que a página mostra se recusar a permissão.",
         "No computador, instale uma extensão que emule a WebXR (Immersive Web Emulator, no Chrome ou no Edge), abra uma cena e mova o visor virtual no painel do emulador."
        ]

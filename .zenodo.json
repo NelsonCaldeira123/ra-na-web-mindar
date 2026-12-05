@@ -1,5 +1,5 @@
 {
-  "title": "Realidade aumentada na Web com MindAR: do cartaz impresso ao telemóvel, sem instalar nada",
+  "title": "Realidade aumentada na Web com MindAR: do cartaz impresso ao smartphone, sem instalar nada",
   "upload_type": "lesson",
   "version": "1.0.1",
   "language": "por",
@@ -17,7 +17,7 @@
       "name": "Rocha, Lara"
     }
   ],
-  "description": "<p>Recurso educativo aberto com quatro módulos sobre realidade aumentada na Web: experiências que abrem no navegador do telemóvel a partir de um cartaz, sem instalar nenhuma aplicação, feitas com A-Frame 1.8.0 e MindAR 1.2.5.</p><p>Módulos: 1. Fundamentos da realidade expandida na Web; 2. O primeiro cartaz aumentado; 3. Modelos 3D, animação e interação; 4. Publicar, avaliar e pensar a experiência. Inclui quatro exemplos que funcionam sem pedidos a terceiros, uma ferramenta para compilar alvos no navegador, glossário, autoavaliação comentada e guia do docente com rubrica. O sítio pode ser aberto localmente (index.html) e o pacote SCORM 1.2 gera-se com fonte/construir/empacotar.py.</p><p>Adaptado da microcredencial em realidade expandida na Web concebida pelos autores no Mestrado em Inovação Pedagógica em Ambientes Digitais da Universidade de Portalegre. Textos, esquemas, cartaz, modelo 3D e som: CC BY-SA 4.0. Código: MIT. Preparado com o apoio de um assistente de IA (Claude, da Anthropic), revisto pelos autores.</p>",
+  "description": "<p>Recurso educativo aberto com quatro módulos sobre realidade aumentada na Web: experiências que abrem no navegador do smartphone a partir de um cartaz, sem instalar nenhuma aplicação, feitas com A-Frame 1.8.0 e MindAR 1.2.5.</p><p>Módulos: 1. Fundamentos da realidade expandida na Web; 2. O primeiro cartaz aumentado; 3. Modelos 3D, animação e interação; 4. Publicar, avaliar e pensar a experiência. Inclui quatro exemplos que funcionam sem pedidos a terceiros, uma ferramenta para compilar alvos no navegador, glossário, autoavaliação comentada e guia do docente com rubrica. O sítio pode ser aberto localmente (index.html) e o pacote SCORM 1.2 gera-se com fonte/construir/empacotar.py.</p><p>Adaptado da microcredencial em realidade expandida na Web concebida pelos autores no Mestrado em Inovação Pedagógica em Ambientes Digitais da Universidade de Portalegre. Textos, esquemas, cartaz, modelo 3D e som: CC BY-SA 4.0. Código: MIT. Preparado com o apoio de um assistente de IA (Claude, da Anthropic), revisto pelos autores.</p>",
   "keywords": [
     "recursos educativos abertos",
     "realidade aumentada",
