@@ -1,0 +1,85 @@
+{
+ "titulo": "Realidade aumentada na Web com MindAR",
+ "curto": "RA na Web",
+ "subtitulo": "Do cartaz impresso ao telemóvel, sem instalar nada",
+ "descricao": "Quatro módulos para criar experiências de realidade aumentada que abrem no navegador do telemóvel a partir de um cartaz: os conceitos, o primeiro alvo, modelos 3D com animação e interação, e a publicação com cuidado pelo desempenho, pela privacidade, pela acessibilidade e pelos direitos de autor.",
+ "versao": "1.0",
+ "ano": "2026",
+ "autores": [
+  {
+   "nome": "Armando Almeida",
+   "apelido": "Almeida",
+   "iniciais": "A."
+  },
+  {
+   "nome": "Lara Rocha",
+   "apelido": "Rocha",
+   "iniciais": "L."
+  },
+  {
+   "nome": "Nelson Caldeira",
+   "apelido": "Caldeira",
+   "iniciais": "N.",
+   "orcid": "0009-0009-3788-9943"
+  }
+ ],
+ "origem": "Microcredencial em realidade expandida na Web (WebXR com MindAR), concebida no Mestrado em Inovação Pedagógica em Ambientes Digitais da Universidade de Portalegre",
+ "modulos": [
+  {
+   "id": "modulo1",
+   "num": "1",
+   "ficheiro": "modulo-1.html",
+   "titulo": "Fundamentos da realidade expandida na Web",
+   "duracao": "cerca de 4 h",
+   "tipo": "Teórico-analítico",
+   "precisa": [
+    "Navegador",
+    "Telemóvel para os exercícios"
+   ],
+   "resumo": "O contínuo realidade-virtualidade, os critérios de Azuma, a Web imersiva e os seus modos, e a segurança e a privacidade da câmara no navegador."
+  },
+  {
+   "id": "modulo2",
+   "num": "2",
+   "ficheiro": "modulo-2.html",
+   "titulo": "O primeiro cartaz aumentado",
+   "duracao": "cerca de 4 h",
+   "tipo": "Prático",
+   "precisa": [
+    "Editor de texto",
+    "Python 3 ou Live Server",
+    "Webcam e telemóvel",
+    "Conta GitHub"
+   ],
+   "resumo": "Escolher e compilar um alvo, ler uma cena mínima linha a linha, testá-la com a webcam e publicá-la por HTTPS para o telemóvel."
+  },
+  {
+   "id": "modulo3",
+   "num": "3",
+   "ficheiro": "modulo-3.html",
+   "titulo": "Modelos 3D, animação e interação",
+   "duracao": "cerca de 5 h",
+   "tipo": "Prático",
+   "precisa": [
+    "O resultado do Módulo 2",
+    "Um modelo glTF",
+    "Node.js (opcional)"
+   ],
+   "resumo": "Modelos glTF com a escala e a orientação certas, o componente animation e as suas armadilhas, o toque e o som."
+  },
+  {
+   "id": "modulo4",
+   "num": "4",
+   "ficheiro": "modulo-4.html",
+   "titulo": "Publicar, avaliar e pensar a experiência",
+   "duracao": "cerca de 5 h",
+   "tipo": "Projeto",
+   "precisa": [
+    "O resultado do Módulo 3",
+    "Telemóvel",
+    "Ferramentas de programador"
+   ],
+   "resumo": "Página de entrada e consentimento, medições de desempenho, pedidos a terceiros, acessibilidade, licenças e declaração de IA, e o projeto final."
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "titulo": "Realidade aumentada na Web com MindAR: do cartaz impresso ao telemóvel, sem instalar nada",
+ "autores": [
+  "Armando Almeida",
+  "Lara Rocha",
+  "Nelson Caldeira"
+ ],
+ "versao": "1.0",
+ "ano": "2026",
+ "lingua": "pt-PT",
+ "tipo": "Recurso educativo aberto (quatro módulos, exemplos de código, guia do docente)",
+ "licencas": {
+  "conteudos": "CC-BY-SA-4.0",
+  "codigo": "MIT"
+ },
+ "origem": "Microcredencial em realidade expandida na Web (WebXR com MindAR), concebida no Mestrado em Inovação Pedagógica em Ambientes Digitais da Universidade de Portalegre",
+ "modulos": [
+  {
+   "numero": "1",
+   "titulo": "Fundamentos da realidade expandida na Web",
+   "tipo": "Teórico-analítico",
+   "duracao": "cerca de 5 h 30",
+   "passos": 10,
+   "pontos_de_controlo": 1
+  },
+  {
+   "numero": "2",
+   "titulo": "O primeiro cartaz aumentado",
+   "tipo": "Prático",
+   "duracao": "cerca de 3 h 45",
+   "passos": 9,
+   "pontos_de_controlo": 4
+  },
+  {
+   "numero": "3",
+   "titulo": "Modelos 3D, animação e interação",
+   "tipo": "Prático",
+   "duracao": "cerca de 4 h 45",
+   "passos": 12,
+   "pontos_de_controlo": 3
+  },
+  {
+   "numero": "4",
+   "titulo": "Publicar, avaliar e pensar a experiência",
+   "tipo": "Projeto",
+   "duracao": "cerca de 5 h 45",
+   "passos": 10,
+   "pontos_de_controlo": 3
+  }
+ ],
+ "dependencias": {
+  "A-Frame": "1.8.0 (MIT)",
+  "MindAR": "1.2.5 (MIT)"
+ },
+ "palavras_chave": [
+  "recursos educativos abertos",
+  "realidade aumentada",
+  "WebXR",
+  "WebAR",
+  "MindAR",
+  "A-Frame",
+  "glTF",
+  "privacidade",
+  "acessibilidade"
+ ],
+ "verificacao": "Exemplos testados automaticamente em Chrome com câmara simulada; não testados em telemóveis reais."
+}

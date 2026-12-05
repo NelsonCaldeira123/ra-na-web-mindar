@@ -1,0 +1,274 @@
+{
+ "modulo1": [
+  {
+   "p": "No contínuo de Milgram e Kishino, onde fica a realidade aumentada?",
+   "o": [
+    "No extremo virtual",
+    "Na metade da realidade mista próxima do real",
+    "Na metade da realidade mista próxima do virtual",
+    "Fora do contínuo"
+   ],
+   "c": 1,
+   "r": "A RA parte do mundo físico e acrescenta-lhe objetos virtuais; a virtualidade aumentada é a metade próxima do virtual."
+  },
+  {
+   "p": "Qual dos três critérios de Azuma falha num texto colado ao ecrã por cima do vídeo da câmara?",
+   "o": [
+    "Combinar real e virtual",
+    "Interatividade em tempo real",
+    "Registo 3D",
+    "Nenhum: é realidade aumentada"
+   ],
+   "c": 2,
+   "r": "O texto não fica alinhado com o espaço físico: se a câmara se mexer, ele não acompanha os objetos reais."
+  },
+  {
+   "p": "Segundo Rauschnabel et al. (2022), como deve ler-se o “X” de XR?",
+   "o": [
+    "Como abreviatura de extended reality",
+    "Como variável aberta para todos os formatos de realidade",
+    "Como sinónimo de realidade mista",
+    "Como marca de uma norma do W3C"
+   ],
+   "c": 1,
+   "r": "Os autores desaconselham a leitura como extended reality: o X funciona como variável (xReality)."
+  },
+  {
+   "p": "Porque é que este recurso usa WebAR por visão computacional e não o modo immersive-ar?",
+   "o": [
+    "Porque é mais rápida",
+    "Porque o Safari em iOS não suporta a WebXR Device API",
+    "Porque não precisa de câmara",
+    "Porque não precisa de HTTPS"
+   ],
+   "c": 1,
+   "r": "A visão computacional com getUserMedia funciona em Android e em iOS; o immersive-ar deixaria de fora quem usa iPhone."
+  },
+  {
+   "p": "Porque é que uma página de RA não funciona quando se abre o ficheiro com duplo clique?",
+   "o": [
+    "Porque o ficheiro está corrompido",
+    "Porque a câmara e o carregamento de recursos exigem a página servida por HTTPS ou por localhost",
+    "Porque o MindAR precisa de internet",
+    "Porque o A-Frame só corre no Chrome"
+   ],
+   "c": 1,
+   "r": "file:// não é um contexto seguro para a câmara e o navegador bloqueia o carregamento dos ficheiros auxiliares."
+  },
+  {
+   "p": "Quando é que o processamento local da imagem garante a privacidade de quem usa a experiência?",
+   "o": [
+    "Sempre, porque o MindAR não envia imagens",
+    "Só se a página não fizer outros pedidos que exponham dados, como estatísticas ou bibliotecas em CDN",
+    "Só em iOS",
+    "Só se a página usar o modo immersive-ar"
+   ],
+   "c": 1,
+   "r": "O processamento local é uma propriedade da arquitetura, não da tecnologia: um pedido a terceiros já expõe o endereço IP."
+  }
+ ],
+ "modulo2": [
+  {
+   "p": "Qual destas imagens daria o pior alvo?",
+   "o": [
+    "Uma ilustração com muito pormenor em toda a área",
+    "Um padrão de azulejo repetido",
+    "Uma fotografia de um mercado",
+    "Um cartaz com formas irregulares"
+   ],
+   "c": 1,
+   "r": "Padrões repetidos geram pontos característicos iguais em vários sítios; o rastreio não sabe qual é qual."
+  },
+  {
+   "p": "O que contém o ficheiro .mind?",
+   "o": [
+    "A imagem em alta resolução",
+    "Os pontos característicos já calculados a partir da imagem",
+    "O modelo 3D",
+    "O código da cena"
+   ],
+   "c": 1,
+   "r": "O compilador analisa a imagem uma vez; no telemóvel, o MindAR só compara o vídeo com esses pontos."
+  },
+  {
+   "p": "No MindAR, qual é a largura do alvo nas unidades da cena?",
+   "o": [
+    "A largura em píxeis da imagem",
+    "1",
+    "21 cm",
+    "Depende do telemóvel"
+   ],
+   "c": 1,
+   "r": "A largura mede sempre 1 e a altura segue a proporção da imagem (1,4 para 1000 × 1400)."
+  },
+  {
+   "p": "Para que lado aponta o eixo Z de um elemento dentro de mindar-image-target?",
+   "o": [
+    "Para a direita",
+    "Para cima, ao longo do cartaz",
+    "Para fora do cartaz, em direção à câmara",
+    "Para dentro do cartaz"
+   ],
+   "c": 2,
+   "r": "Por isso a caixa tem Z positivo: fica à frente da folha."
+  },
+  {
+   "p": "Porque é que a câmara fica parada na origem com look-controls desligado?",
+   "o": [
+    "Para poupar bateria",
+    "Porque no MindAR é o alvo que se desloca na cena, não a câmara",
+    "Porque o A-Frame não suporta câmaras móveis",
+    "Para funcionar em iOS"
+   ],
+   "c": 1,
+   "r": "O MindAR calcula a posição do cartaz em relação à câmara e move o elemento do alvo."
+  },
+  {
+   "p": "A página abre no telemóvel por http://192.168.1.20:8000 mas a câmara não liga. O que resolve?",
+   "o": [
+    "Mudar de navegador",
+    "Servir a página por HTTPS",
+    "Compilar o alvo outra vez",
+    "Desligar o modo de poupança de energia"
+   ],
+   "c": 1,
+   "r": "Fora de localhost, a câmara só funciona em contexto seguro, isto é, HTTPS."
+  }
+ ],
+ "modulo3": [
+  {
+   "p": "Qual é a vantagem principal do .glb em relação ao .gltf para publicar?",
+   "o": [
+    "Tem mais qualidade",
+    "Junta tudo num único ficheiro",
+    "Só o .glb suporta animações",
+    "O A-Frame não lê .gltf"
+   ],
+   "c": 1,
+   "r": "Um único ficheiro significa um só pedido e nenhuma textura perdida ao copiar a pasta."
+  },
+  {
+   "p": "Um modelo aparece deitado sobre o cartaz em vez de estar de pé. O que fazer?",
+   "o": [
+    "Aumentar a escala",
+    "Rodar 90° em X num elemento pai",
+    "Mudar a luz",
+    "Compilar o alvo de novo"
+   ],
+   "c": 1,
+   "r": "O glTF tem Y para cima; no alvo, o eixo que sai do cartaz é o Z. A rotação de 90° em X alinha os dois."
+  },
+  {
+   "p": "Porque se usa --compress quantize em vez de Draco nos exemplos?",
+   "o": [
+    "Porque reduz mais",
+    "Porque o A-Frame lê o resultado sem descodificador e sem pedidos a outros servidores",
+    "Porque o Draco não funciona em telemóveis",
+    "Porque o quantize também comprime as texturas"
+   ],
+   "c": 1,
+   "r": "O descodificador Draco é descarregado, por omissão, de gstatic.com, o que é um pedido a terceiros."
+  },
+  {
+   "p": "A animação com dur: 5 não se vê. Porquê?",
+   "o": [
+    "dur está em milissegundos",
+    "Falta loop",
+    "Falta startEvents",
+    "O modelo não tem animação própria"
+   ],
+   "c": 0,
+   "r": "dur: 5 são 5 milissegundos. Para 5 segundos, dur: 5000."
+  },
+  {
+   "p": "Porque é que o raycaster do Exemplo 3 tem far: 100000?",
+   "o": [
+    "Para tocar em objetos fora do ecrã",
+    "Porque o MindAR coloca o alvo muito longe da câmara e o raio por omissão só chega a 1000",
+    "Para poupar bateria",
+    "Porque o cursor segue o rato"
+   ],
+   "c": 1,
+   "r": "Sem este valor, o raio acaba antes de chegar ao modelo e o toque não tem efeito, sem nenhum erro."
+  },
+  {
+   "p": "Porque é que o som não pode tocar sozinho quando o alvo é encontrado?",
+   "o": [
+    "Porque o MindAR desliga o áudio",
+    "Porque os navegadores só permitem som depois de um gesto da pessoa",
+    "Porque o MP3 não é suportado",
+    "Porque o som posicional é obrigatório"
+   ],
+   "c": 1,
+   "r": "É a regra de reprodução automática: o primeiro som tem de vir de um toque ou clique."
+  }
+ ],
+ "modulo4": [
+  {
+   "p": "Para que serve autoStart: false no componente mindar-image?",
+   "o": [
+    "Para a cena carregar mais depressa",
+    "Para a câmara só ligar quando o código chamar start(), por exemplo depois de um clique",
+    "Para desligar o som",
+    "Para funcionar sem alvo"
+   ],
+   "c": 1,
+   "r": "Permite explicar primeiro e pedir a câmara depois, num gesto da pessoa."
+  },
+  {
+   "p": "Qual é a meta de tempo até à primeira imagem em RA num telemóvel de gama média?",
+   "o": [
+    "Menos de 1 s",
+    "Menos de 5 s",
+    "Menos de 15 s",
+    "Menos de 30 s"
+   ],
+   "c": 1,
+   "r": "Acima disso, uma parte do público desiste antes de ver o conteúdo."
+  },
+  {
+   "p": "No separador Network aparece um pedido a www.gstatic.com. De onde vem, provavelmente?",
+   "o": [
+    "Do MindAR",
+    "Do descodificador Draco que o A-Frame vai buscar",
+    "Do GitHub Pages",
+    "Do pedido de câmara"
+   ],
+   "c": 1,
+   "r": "O A-Frame vai buscar o descodificador Draco a gstatic.com quando o modelo usa essa compressão."
+  },
+  {
+   "p": "Qual destas medidas dá acesso ao conteúdo a quem não pode usar a câmara?",
+   "o": [
+    "Aumentar o contraste",
+    "Uma descrição ou imagem do resultado na página de entrada",
+    "Usar som posicional",
+    "Reduzir o tamanho do modelo"
+   ],
+   "c": 1,
+   "r": "A alternativa tem de existir sem câmara: texto, imagem, vídeo ou visualizador 3D."
+  },
+  {
+   "p": "Fotografou uma pintura de um museu, de um autor vivo, para servir de alvo. O que falta?",
+   "o": [
+    "Nada, a fotografia é sua",
+    "Autorização para usar a obra numa publicação",
+    "Só a atribuição CC BY",
+    "Compilar em alta resolução"
+   ],
+   "c": 1,
+   "r": "A fotografia não transfere os direitos sobre a obra fotografada."
+  },
+  {
+   "p": "Quando é que a ancoragem ao objeto é só decorativa?",
+   "o": [
+    "Quando o modelo tem animação",
+    "Quando o conteúdo podia aparecer em qualquer sítio do ecrã sem perder sentido",
+    "Quando usa som",
+    "Quando o alvo é um cartaz"
+   ],
+   "c": 1,
+   "r": "Se o objeto serve apenas de interruptor, um código QR com um vídeo faria o mesmo."
+  }
+ ]
+}

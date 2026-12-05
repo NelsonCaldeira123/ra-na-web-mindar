@@ -1,0 +1,45 @@
+{
+ "modulo2": {
+  "cartaz": {
+   "ficheiro": "cartaz.webp",
+   "w": 1000,
+   "h": 1400
+  },
+  "compilar": {
+   "ficheiro": "compilar.webp",
+   "w": 900,
+   "h": 1000
+  },
+  "ex1": {
+   "ficheiro": "ex1.webp",
+   "w": 640,
+   "h": 480
+  }
+ },
+ "modulo3": {
+  "ex2": {
+   "ficheiro": "ex2.webp",
+   "w": 640,
+   "h": 480
+  },
+  "ex3": {
+   "ficheiro": "ex3.webp",
+   "w": 640,
+   "h": 480
+  }
+ },
+ "modulo4": {
+  "ex4": {
+   "ficheiro": "ex4.webp",
+   "w": 640,
+   "h": 480
+  }
+ },
+ "modulo1": {
+  "continuo": {
+   "ficheiro": "continuo.svg",
+   "w": 1200,
+   "h": 470
+  }
+ }
+}

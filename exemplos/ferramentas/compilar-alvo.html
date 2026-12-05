@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Compilar um alvo para o MindAR</title>
+<!-- Ferramenta do REA “Realidade aumentada na Web com MindAR”. Código: licença MIT. Usa o compilador do MindAR 1.2.5 (MIT). -->
+<style>
+body { font-family: system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1f1d27; }
+h1 { font-size: 1.6rem; }
+.caixa { border: 1px solid #ddd; border-radius: 10px; padding: 1rem; margin: 1rem 0; }
+button, .botao { font: inherit; font-weight: 700; padding: .5rem 1rem; border-radius: 8px; border: 2px solid #6d28d9; background: #6d28d9; color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
+button[disabled] { opacity: .5; cursor: default; }
+progress { width: 100%; height: 1.2rem; }
+img { max-width: 100%; max-height: 18rem; display: block; margin-top: .5rem; border: 1px solid #ccc; }
+:focus-visible { outline: 3px solid #7c3aed; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Compilar um alvo para o MindAR</h1>
+<p>Escolha a imagem que vai servir de alvo (PNG ou JPG). O compilador procura nela os pontos característicos que o MindAR vai reconhecer e cria um ficheiro <code>.mind</code>. Tudo acontece neste navegador: a imagem não é enviada para nenhum servidor.</p>
+<div class="caixa">
+  <label for="imagem"><strong>1. Imagem do alvo</strong></label><br>
+  <input type="file" id="imagem" accept="image/png, image/jpeg">
+  <img id="previa" alt="Pré-visualização da imagem escolhida" hidden src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+</div>
+<div class="caixa">
+  <p><strong>2. Compilar</strong> (pode demorar um ou dois minutos)</p>
+  <button type="button" id="compilar" disabled>Compilar</button>
+  <p><progress id="progresso" max="100" value="0" aria-label="Progresso da compilação"></progress></p>
+  <p id="estado" role="status" aria-live="polite">À espera de uma imagem.</p>
+  <p><a id="descarregar" class="botao" hidden download="alvo.mind" href="#">Descarregar alvo.mind</a></p>
+</div>
+<p>Para funcionar, esta página tem de ser aberta a partir de um servidor (por exemplo <code>http://localhost</code>) e não com duplo clique no ficheiro.</p>
+</main>
+<script type="module">
+import { Compiler } from '../vendor/mindar-compilador/mindar-image.prod.js';
+const campo = document.getElementById('imagem'), previa = document.getElementById('previa');
+const botao = document.getElementById('compilar'), barra = document.getElementById('progresso');
+const estado = document.getElementById('estado'), ligacao = document.getElementById('descarregar');
+let nome = 'alvo';
+campo.addEventListener('change', () => {
+  const f = campo.files[0];
+  if (!f) return;
+  nome = f.name.replace(/\.[^.]+$/, '') || 'alvo';
+  previa.src = URL.createObjectURL(f); previa.hidden = false;
+  botao.disabled = false; ligacao.hidden = true; barra.value = 0;
+  estado.textContent = 'Imagem pronta: ' + f.name + '.';
+});
+botao.addEventListener('click', async () => {
+  botao.disabled = true; ligacao.hidden = true;
+  estado.textContent = 'A compilar…';
+  try {
+    // uma imagem fora da página, para o compilador ler o tamanho original e não o tamanho mostrado
+    const original = new Image();
+    original.src = previa.src;
+    await original.decode();
+    const compilador = new Compiler();
+    await compilador.compileImageTargets([original], (p) => { barra.value = p; });
+    const dados = await compilador.exportData();
+    ligacao.href = URL.createObjectURL(new Blob([dados]));
+    ligacao.download = nome + '.mind';
+    ligacao.textContent = 'Descarregar ' + nome + '.mind';
+    ligacao.hidden = false;
+    estado.textContent = 'Compilado: ' + Math.round(dados.byteLength / 1024) + ' KB.';
+  } catch (e) {
+    estado.textContent = 'Não foi possível compilar: ' + e.message;
+  }
+  botao.disabled = false;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Exemplo 4: página de entrada, consentimento e medição</title>
+<!-- Exemplo do REA “Realidade aumentada na Web com MindAR”. Código: licença MIT. -->
+<script src="vendor/aframe-v1.8.0.min.js"></script>
+<script src="vendor/mindar-image-aframe-1.2.5.prod.js"></script>
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; }
+#entrada { position: fixed; inset: 0; z-index: 20; overflow: auto; background: #f7f5f0; color: #1f1d27; }
+#entrada div { max-width: 32rem; margin: 0 auto; padding: 1.5rem; line-height: 1.5; }
+#entrada h1 { font-size: 1.5rem; }
+#comecar { font: inherit; font-weight: 700; font-size: 1.1rem; padding: .8rem 1.4rem; border: 0; border-radius: 10px; background: #6d28d9; color: #fff; }
+#comecar:focus-visible { outline: 3px solid #1f1d27; outline-offset: 3px; }
+#aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10; max-width: 90%;
+         background: rgba(14, 13, 18, 0.85); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 16px; }
+</style>
+</head>
+<body>
+<!-- 1. Antes de pedir a câmara, explicar para que serve e o que acontece às imagens -->
+<section id="entrada" aria-labelledby="titulo">
+  <div>
+    <h1 id="titulo">Um pavilhão sobre o cartaz</h1>
+    <p>Esta experiência usa a câmara do seu dispositivo para encontrar o cartaz e mostrar um modelo 3D por cima dele.</p>
+    <p><strong>As imagens da câmara são analisadas apenas neste dispositivo.</strong> Não são gravadas nem enviadas para nenhum servidor, e esta página não faz pedidos a outros sítios.</p>
+    <p>Ao carregar em <em>Começar</em>, o navegador vai pedir autorização para usar a câmara. Há um som curto quando tocar no modelo.</p>
+    <p>Esteja atento ao espaço à sua volta enquanto olha para o ecrã.</p>
+    <p><button id="comecar" type="button">Começar</button></p>
+    <p>Sem câmara? <a href="alvo/cartaz.png">Veja o cartaz</a> e leia a descrição: um pavilhão de pedra com quatro colunas e telhado de telha ergue-se do centro do cartaz e roda devagar.</p>
+  </div>
+</section>
+
+<p id="aviso" role="status" aria-live="polite" hidden></p>
+
+<!-- 2. autoStart: false: a câmara só liga quando a pessoa carrega no botão -->
+<a-scene mindar-image="imageTargetSrc: alvo/cartaz.mind; autoStart: false; uiScanning: no"
+         vr-mode-ui="enabled: false"
+         device-orientation-permission-ui="enabled: false">
+  <a-assets>
+    <a-asset-item id="pavilhao" src="modelos/pavilhao.glb"></a-asset-item>
+    <audio id="sino" src="sons/sino.mp3" preload="auto"></audio>
+  </a-assets>
+  <a-camera position="0 0 0" look-controls="enabled: false"
+            cursor="fuse: false; rayOrigin: mouse" raycaster="objects: .clicavel; far: 100000"></a-camera>
+  <a-entity light="type: ambient; intensity: 0.8"></a-entity>
+  <a-entity light="type: directional; intensity: 1.2" position="0.5 1 1"></a-entity>
+  <a-entity id="alvo" mindar-image-target="targetIndex: 0">
+    <a-entity rotation="90 0 0">
+      <a-entity id="peca" class="clicavel" gltf-model="#pavilhao" scale="0.7 0.7 0.7"
+                sound="src: #sino; autoplay: false; positional: false"
+                animation="property: rotation; from: 0 0 0; to: 0 360 0; dur: 8000; easing: linear; loop: true"></a-entity>
+    </a-entity>
+  </a-entity>
+</a-scene>
+
+<script>
+var cena = document.querySelector('a-scene');
+var entrada = document.getElementById('entrada');
+var aviso = document.getElementById('aviso');
+var alvo = document.getElementById('alvo');
+var inicio = 0, medido = false;
+
+function dizer(texto) { aviso.hidden = false; aviso.textContent = texto; }
+
+// 3. O botão é o gesto que desbloqueia o áudio e que liga a câmara
+document.getElementById('comecar').addEventListener('click', function () {
+  var ctx = AFRAME.THREE.AudioContext.getContext();
+  if (ctx.state === 'suspended') { ctx.resume(); }
+  entrada.hidden = true;
+  dizer('A ligar a câmara…');
+  inicio = performance.now();
+  var arranque = function () { cena.systems['mindar-image-system'].start(); };
+  if (cena.renderStarted) { arranque(); } else { cena.addEventListener('renderstart', arranque, { once: true }); }
+});
+
+// 4. Se a câmara for recusada ou não existir, dizê-lo em vez de deixar o ecrã parado
+cena.addEventListener('arError', function () {
+  dizer('Não foi possível usar a câmara. Verifique a autorização nas definições do navegador e recarregue a página.');
+});
+cena.addEventListener('arReady', function () { dizer('Aponte a câmara para o cartaz.'); });
+
+// 5. Medir o tempo até à primeira imagem em RA (meta: menos de 5 segundos)
+alvo.addEventListener('targetFound', function () {
+  if (!medido) {
+    medido = true;
+    var s = ((performance.now() - inicio) / 1000).toFixed(1).replace('.', ',');
+    console.log('Primeira imagem em RA: ' + s + ' s');
+    dizer('Encontrado em ' + s + ' s. Toque no pavilhão.');
+  } else {
+    dizer('Toque no pavilhão.');
+  }
+});
+alvo.addEventListener('targetLost', function () { dizer('Aponte a câmara para o cartaz.'); });
+
+document.getElementById('peca').addEventListener('click', function () {
+  var som = this.components.sound;
+  som.stopSound();
+  som.playSound();
+});
+</script>
+</body>
+</html>

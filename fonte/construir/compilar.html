@@ -1,0 +1,15 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><title>Compilar alvo</title></head><body>
+<script type="module">
+import { Compiler } from '../_npm/node_modules/mind-ar/dist/mindar-image.prod.js';
+window.compilar = async (url) => {
+  const img = new Image(); img.src = url; await img.decode();
+  const c = new Compiler();
+  let ultimo = 0;
+  await c.compileImageTargets([img], p => { ultimo = p; });
+  const dados = await c.exportData();
+  let s = ''; const b = new Uint8Array(dados);
+  for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+  return { progresso: ultimo, b64: btoa(s), bytes: b.length };
+};
+window.pronto = true;
+</script></body></html>

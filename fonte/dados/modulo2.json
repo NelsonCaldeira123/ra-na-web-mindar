@@ -1,0 +1,664 @@
+{
+ "titulo": "O primeiro cartaz aumentado",
+ "partes": [
+  {
+   "id": "abertura",
+   "descricao": "",
+   "passos": [
+    {
+     "id": "capa",
+     "tipo": "capa",
+     "oculto": false,
+     "rotulo": "",
+     "titulo": "O primeiro cartaz aumentado",
+     "checkpoint": false,
+     "blocos": [
+      {
+       "t": "p",
+       "cls": "sub",
+       "html": "Do cartaz impresso ao telemóvel: escolher uma boa imagem-alvo, compilá-la para o MindAR, escrever a primeira cena em A-Frame e pô-la a funcionar primeiro no computador e depois no telemóvel, por HTTPS."
+      },
+      {
+       "t": "p",
+       "cls": "capa-tec",
+       "html": "Módulo prático · A-Frame 1.8.0 · MindAR 1.2.5"
+      }
+     ],
+     "notas": "",
+     "tempo": null,
+     "desconhecidos": []
+    },
+    {
+     "id": "objetivos",
+     "tipo": "passo",
+     "oculto": false,
+     "rotulo": "Antes de começar",
+     "titulo": "No fim deste módulo, é capaz de…",
+     "checkpoint": false,
+     "blocos": [
+      {
+       "t": "lista",
+       "ordenada": true,
+       "itens": [
+        "Escolher e preparar uma imagem que funcione bem como alvo de rastreio.",
+        "Compilar a imagem num ficheiro <code>.mind</code>.",
+        "Explicar, linha a linha, uma cena mínima de A-Frame com MindAR.",
+        "Testar a cena no computador, com a webcam, através de um servidor local.",
+        "Publicar a cena por HTTPS e abri-la no telemóvel a partir de um código QR."
+       ]
+      },
+      {
+       "t": "tabela",
+       "larguras": [],
+       "linhas": [
+        {
+         "cab": true,
+         "cls": [],
+         "celulas": [
+          "Precisa de",
+          "Para quê"
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "A pasta <code>exemplos/</code> deste recurso",
+          "Bibliotecas, cartaz, alvo compilado e os três exemplos"
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "Um editor de texto (por exemplo VS Code)",
+          "Ler e alterar o código"
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "Python 3 ou a extensão Live Server do VS Code",
+          "Servir as páginas em <code>http://localhost</code>"
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "Um computador com webcam e um telemóvel",
+          "Testar"
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "O cartaz impresso ou aberto noutro ecrã",
+          "Ser o alvo"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "caixa",
+       "tipo": "nota",
+       "html": "As bibliotecas vão dentro da pasta (<code>vendor/</code>): os exemplos funcionam sem internet e não fazem pedidos a outros servidores."
+      }
+     ],
+     "notas": "",
+     "tempo": 5,
+     "desconhecidos": []
+    }
+   ]
+  },
+  {
+   "id": "alvo",
+   "descricao": "O que torna uma imagem reconhecível e como a transformar num ficheiro .mind.",
+   "passos": [
+    {
+     "id": "sec1",
+     "tipo": "sec",
+     "oculto": false,
+     "rotulo": "Parte 1",
+     "titulo": "O alvo",
+     "checkpoint": false,
+     "blocos": [
+      {
+       "t": "p",
+       "cls": "",
+       "html": "O MindAR não vê o cartaz como nós: procura nele pontos característicos e reconhece o padrão que formam."
+      }
+     ],
+     "notas": "",
+     "tempo": null,
+     "desconhecidos": []
+    },
+    {
+     "id": "bom-alvo",
+     "tipo": "passo",
+     "oculto": false,
+     "rotulo": "1.1 · Conceito",
+     "titulo": "O que faz uma boa imagem-alvo",
+     "checkpoint": false,
+     "blocos": [
+      {
+       "t": "p",
+       "cls": "",
+       "html": "O rastreio de imagem compara cada fotograma da câmara com os <strong>pontos característicos</strong> guardados no alvo: cantos, cruzamentos e manchas de contraste que se mantêm reconhecíveis quando a imagem é vista de lado, de perto ou com outra luz."
+      },
+      {
+       "t": "tabela",
+       "larguras": [],
+       "linhas": [
+        {
+         "cab": true,
+         "cls": [],
+         "celulas": [
+          "Funciona bem",
+          "Funciona mal"
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "Muito pormenor, distribuído por toda a imagem",
+          "Grandes áreas lisas ou de cor uniforme"
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "Contraste forte",
+          "Gradientes suaves e imagens desbotadas"
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "Formas irregulares, que não se repetem",
+          "Padrões repetidos (azulejo, xadrez, riscas)"
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "Papel mate",
+          "Papel brilhante, que reflete a luz"
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "Proporção semelhante à do objeto impresso",
+          "Recortes diferentes do que vai ser impresso"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "figura",
+       "img": {
+        "id": "cartaz",
+        "alt": "O cartaz de exemplo: formas geométricas coloridas espalhadas por toda a folha e, ao centro, uma caixa preta com o texto Realidade aumentada na Web",
+        "w": 1000,
+        "h": 1400
+       },
+       "legenda": "O cartaz dos exemplos: formas irregulares por toda a área, contraste forte e nenhuma zona lisa grande."
+      },
+      {
+       "t": "verifica",
+       "pergunta": "Um logótipo branco sobre fundo azul liso daria um bom alvo? Porquê?",
+       "resposta": "Não. Tem poucos pontos característicos e quase todos na mesma zona; o resto é cor uniforme. O rastreio perde-se facilmente. Acrescentar textura ou uma ilustração em toda a área resolve."
+      }
+     ],
+     "notas": "",
+     "tempo": 20,
+     "desconhecidos": []
+    },
+    {
+     "id": "compilar",
+     "tipo": "passo",
+     "oculto": false,
+     "rotulo": "1.2 · Prática",
+     "titulo": "Compilar o alvo",
+     "checkpoint": true,
+     "blocos": [
+      {
+       "t": "p",
+       "cls": "",
+       "html": "O MindAR não lê o PNG diretamente: lê um ficheiro <code>.mind</code> com os pontos característicos já calculados. Há duas formas de o obter."
+      },
+      {
+       "t": "lista",
+       "ordenada": false,
+       "itens": [
+        "<strong>A ferramenta incluída neste recurso:</strong> <code>exemplos/ferramentas/compilar-alvo.html</code>. Abra-a pelo servidor local (Parte 3), escolha a imagem, carregue em <em>Compilar</em> e descarregue o ficheiro. Tudo acontece no seu navegador.",
+        "<strong>O compilador do site do MindAR</strong> (<a href=\"https://hiukim.github.io/mind-ar-js-doc/tools/compile\">Image Targets Compiler</a>), que faz o mesmo e permite compilar várias imagens de uma vez."
+       ]
+      },
+      {
+       "t": "figura",
+       "img": {
+        "id": "compilar",
+        "alt": "A ferramenta Compilar um alvo para o MindAR depois de compilar o cartaz: a imagem escolhida, a barra de progresso completa e o botão Descarregar cartaz.mind",
+        "w": 900,
+        "h": 1000
+       },
+       "legenda": "A ferramenta incluída: o cartaz de exemplo compilado em cerca de 30 segundos."
+      },
+      {
+       "t": "caixa",
+       "tipo": "aviso",
+       "html": "Compile a mesma imagem que vai imprimir. Se recortar ou mudar a proporção depois, compile outra vez."
+      },
+      {
+       "t": "caixa",
+       "tipo": "certo",
+       "html": "Tem um ficheiro <code>.mind</code> com algumas centenas de KB. O cartaz de exemplo dá 724 KB."
+      }
+     ],
+     "notas": "",
+     "tempo": 20,
+     "desconhecidos": []
+    }
+   ]
+  },
+  {
+   "id": "cena",
+   "descricao": "A cena mínima, explicada linha a linha.",
+   "passos": [
+    {
+     "id": "sec2",
+     "tipo": "sec",
+     "oculto": false,
+     "rotulo": "Parte 2",
+     "titulo": "A primeira cena",
+     "checkpoint": false,
+     "blocos": [
+      {
+       "t": "p",
+       "cls": "",
+       "html": "Trinta linhas de HTML põem uma caixa vermelha em cima do cartaz."
+      }
+     ],
+     "notas": "",
+     "tempo": null,
+     "desconhecidos": []
+    },
+    {
+     "id": "ex1-codigo",
+     "tipo": "passo",
+     "oculto": false,
+     "rotulo": "2.1 · Leitura de código",
+     "titulo": "Exemplo 1: uma caixa sobre o cartaz",
+     "checkpoint": false,
+     "blocos": [
+      {
+       "t": "pre",
+       "titulo": "exemplos/exemplo-1-caixa.html",
+       "texto": "<!doctype html>\n<html lang=\"pt-PT\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<link rel=\"icon\" href=\"data:,\">\n<title>Exemplo 1: uma caixa sobre o cartaz</title>\n<!-- Exemplo do REA “Realidade aumentada na Web com MindAR”. Código: licença MIT. -->\n<script src=\"vendor/aframe-v1.8.0.min.js\"></script>\n<script src=\"vendor/mindar-image-aframe-1.2.5.prod.js\"></script>\n<style>html, body { margin: 0; height: 100%; overflow: hidden; }</style>\n</head>\n<body>\n<!-- 1. A cena: o MindAR liga a câmara e procura o cartaz descrito em cartaz.mind -->\n<a-scene mindar-image=\"imageTargetSrc: alvo/cartaz.mind\"\n         vr-mode-ui=\"enabled: false\"\n         device-orientation-permission-ui=\"enabled: false\">\n\n  <!-- 2. A câmara fica parada na origem: quem se move é o alvo -->\n  <a-camera position=\"0 0 0\" look-controls=\"enabled: false\"></a-camera>\n\n  <!-- 3. Tudo o que estiver dentro deste elemento fica preso ao cartaz -->\n  <a-entity mindar-image-target=\"targetIndex: 0\">\n    <!-- o cartaz mede 1 de largura e 1,4 de altura nas unidades do alvo -->\n    <a-plane width=\"1\" height=\"1.4\" color=\"#1b264f\" opacity=\"0.3\"></a-plane>\n    <a-box position=\"0 0.2 0.15\" width=\"0.4\" height=\"0.4\" depth=\"0.3\" color=\"#c75134\"></a-box>\n  </a-entity>\n</a-scene>\n</body>\n</html>",
+       "inicio": 1,
+       "ficheiro": "exemplos/exemplo-1-caixa.html"
+      },
+      {
+       "t": "p",
+       "cls": "",
+       "html": "<a class=\"botao\" href=\"exemplos/exemplo-1-caixa.html\" target=\"_blank\" rel=\"noopener\">Abrir o Exemplo 1</a>"
+      }
+     ],
+     "notas": "",
+     "tempo": 15,
+     "desconhecidos": []
+    },
+    {
+     "id": "ex1-explica",
+     "tipo": "passo",
+     "oculto": false,
+     "rotulo": "2.2 · Explicação",
+     "titulo": "O que faz cada parte",
+     "checkpoint": false,
+     "blocos": [
+      {
+       "t": "tabela",
+       "larguras": [],
+       "linhas": [
+        {
+         "cab": true,
+         "cls": [],
+         "celulas": [
+          "Linhas",
+          "O que fazem"
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "9 e 10",
+          "Carregam o A-Frame e o MindAR. A ordem importa: o MindAR acrescenta componentes ao A-Frame, por isso vem depois."
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "15",
+          "<code>mindar-image</code> transforma a cena numa cena de RA: liga a câmara, mostra o vídeo por trás e procura o alvo descrito em <code>cartaz.mind</code>."
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "16 e 17",
+          "Escondem os botões de RV e o pedido de acesso aos sensores, que esta experiência não usa."
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "20",
+          "A câmara fica parada na origem. No MindAR, quem se move é o alvo: a biblioteca calcula onde está o cartaz e desloca o conteúdo para lá."
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "23",
+          "<code>mindar-image-target</code> marca o elemento que fica preso ao alvo número 0 (o primeiro do ficheiro .mind). Tudo o que estiver dentro dele acompanha o cartaz."
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "25",
+          "Um plano semitransparente com o tamanho do alvo, útil para ver se o registo está certo."
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "26",
+          "A caixa: 0,2 acima do centro e 0,15 à frente do cartaz."
+         ]
+        }
+       ]
+      },
+      {
+       "t": "caixa",
+       "tipo": "nota",
+       "html": "<strong>As unidades.</strong> No MindAR, a largura do alvo mede 1. Como o cartaz tem 1000 × 1400 píxeis, a altura mede 1,4. Um objeto com 0,4 de largura ocupa 40 % da largura do cartaz, seja ele A4 ou A0."
+      },
+      {
+       "t": "caixa",
+       "tipo": "nota",
+       "html": "<strong>Os eixos.</strong> X para a direita, Y para cima ao longo do cartaz e Z a sair do cartaz em direção à câmara. Por isso a caixa tem Z positivo: está à frente da folha e não enterrada nela."
+      },
+      {
+       "t": "verifica",
+       "pergunta": "O que teria de mudar para a caixa ficar no canto inferior direito do cartaz, pousada sobre ele?",
+       "resposta": "A posição: X perto de 0,5 menos metade da largura da caixa (0,3), Y perto de −0,7 mais metade da altura (−0,5) e Z igual a metade da profundidade (0,15), para a face de trás tocar no cartaz. Por exemplo position=\"0.3 -0.5 0.15\"."
+      }
+     ],
+     "notas": "",
+     "tempo": 25,
+     "desconhecidos": []
+    }
+   ]
+  },
+  {
+   "id": "testar",
+   "descricao": "Servir a página, testar com a webcam e levar a cena para o telemóvel.",
+   "passos": [
+    {
+     "id": "sec3",
+     "tipo": "sec",
+     "oculto": false,
+     "rotulo": "Parte 3",
+     "titulo": "Testar e levar para o telemóvel",
+     "checkpoint": false,
+     "blocos": [
+      {
+       "t": "p",
+       "cls": "",
+       "html": "A câmara só funciona num contexto seguro: localhost no computador, HTTPS no telemóvel."
+      }
+     ],
+     "notas": "",
+     "tempo": null,
+     "desconhecidos": []
+    },
+    {
+     "id": "localhost",
+     "tipo": "passo",
+     "oculto": false,
+     "rotulo": "3.1 · Prática",
+     "titulo": "Servir a pasta no computador",
+     "checkpoint": true,
+     "blocos": [
+      {
+       "t": "p",
+       "cls": "",
+       "html": "Abrir o ficheiro com duplo clique não funciona: o endereço começa por <code>file://</code>, o navegador recusa a câmara e bloqueia o carregamento do <code>.mind</code>. É preciso um servidor local. Escolha uma das opções:"
+      },
+      {
+       "t": "pre",
+       "titulo": "Terminal, dentro da pasta exemplos/",
+       "texto": "python -m http.server 8000",
+       "inicio": null,
+       "ficheiro": null
+      },
+      {
+       "t": "p",
+       "cls": "",
+       "html": "Depois abra <code>http://localhost:8000/exemplo-1-caixa.html</code>. Em alternativa, no VS Code, instale a extensão <em>Live Server</em>, clique com o botão direito no ficheiro e escolha <em>Open with Live Server</em>."
+      },
+      {
+       "t": "lista",
+       "ordenada": true,
+       "itens": [
+        "Aceite o pedido de acesso à câmara.",
+        "Mostre o cartaz à webcam, impresso ou aberto no ecrã do telemóvel (<code>alvo/cartaz.png</code>).",
+        "Mova o cartaz devagar: a caixa deve acompanhá-lo, de frente e de lado."
+       ]
+      },
+      {
+       "t": "figura",
+       "img": {
+        "id": "ex1",
+        "alt": "O Exemplo 1 a funcionar: o vídeo da câmara mostra o cartaz em cima de uma mesa e, sobre ele, um plano azul semitransparente e uma caixa vermelha",
+        "w": 1280,
+        "h": 720
+       },
+       "legenda": "O Exemplo 1, testado com uma câmara simulada: o plano azul cobre o cartaz e a caixa vermelha está à frente dele."
+      },
+      {
+       "t": "caixa",
+       "tipo": "certo",
+       "html": "A caixa aparece sobre o cartaz e acompanha-o quando o move."
+      }
+     ],
+     "notas": "",
+     "tempo": 25,
+     "desconhecidos": []
+    },
+    {
+     "id": "telemovel",
+     "tipo": "passo",
+     "oculto": false,
+     "rotulo": "3.2 · Prática",
+     "titulo": "Publicar por HTTPS e abrir no telemóvel",
+     "checkpoint": true,
+     "blocos": [
+      {
+       "t": "p",
+       "cls": "",
+       "html": "No telemóvel, <code>localhost</code> é o próprio telemóvel, por isso é preciso pôr a pasta num servidor com HTTPS. O GitHub Pages é gratuito e chega para isto:"
+      },
+      {
+       "t": "lista",
+       "ordenada": true,
+       "itens": [
+        "Crie um repositório público no GitHub (por exemplo <code>ra-cartaz</code>).",
+        "Carregue o conteúdo da pasta <code>exemplos/</code> com <em>Add file › Upload files</em>, mantendo as subpastas.",
+        "Em <em>Settings › Pages</em>, escolha <em>Deploy from a branch</em>, o ramo <code>main</code> e a pasta <code>/ (root)</code>.",
+        "Espere um ou dois minutos e abra <code>https://&lt;utilizador&gt;.github.io/ra-cartaz/exemplo-1-caixa.html</code>.",
+        "Gere um código QR para esse endereço e leia-o com o telemóvel."
+       ]
+      },
+      {
+       "t": "caixa",
+       "tipo": "aviso",
+       "html": "Um repositório público fica visível para toda a gente. Não carregue imagens ou modelos de que não tenha os direitos (ver Módulo 4)."
+      },
+      {
+       "t": "p",
+       "cls": "",
+       "html": "Alternativas: Netlify Drop (arrastar a pasta para a página), Cloudflare Pages ou o servidor da sua instituição, desde que sirva por HTTPS."
+      },
+      {
+       "t": "caixa",
+       "tipo": "certo",
+       "html": "O endereço começa por <code>https://</code>, o telemóvel pede a câmara e a caixa aparece sobre o cartaz."
+      }
+     ],
+     "notas": "",
+     "tempo": 40,
+     "desconhecidos": []
+    },
+    {
+     "id": "problemas",
+     "tipo": "passo",
+     "oculto": false,
+     "rotulo": "3.3 · Diagnóstico",
+     "titulo": "Problemas frequentes",
+     "checkpoint": false,
+     "blocos": [
+      {
+       "t": "tabela",
+       "larguras": [],
+       "linhas": [
+        {
+         "cab": true,
+         "cls": [],
+         "celulas": [
+          "Sintoma",
+          "Causa provável",
+          "O que fazer"
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "Ecrã branco e nenhum pedido de câmara",
+          "Página aberta com file:// ou por HTTP",
+          "Servir por localhost ou HTTPS"
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "A câmara liga, mas nada aparece",
+          "O .mind não corresponde à imagem mostrada, ou o caminho está errado",
+          "Confirmar o caminho em imageTargetSrc e compilar de novo a imagem certa"
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "O conteúdo treme ou salta",
+          "Alvo com pouco pormenor, pouca luz ou reflexos",
+          "Melhorar a luz, usar papel mate, rever a imagem (1.1)"
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "O conteúdo aparece deitado ou de lado",
+          "Os eixos do alvo (Z sai do cartaz)",
+          "Rodar um elemento pai (Módulo 3)"
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "Funciona no computador e não no telemóvel",
+          "Ficheiros em falta no servidor ou maiúsculas e minúsculas nos nomes",
+          "Comparar as pastas e os nomes; o GitHub Pages distingue Cartaz.mind de cartaz.mind"
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "Em iOS, a câmara não abre",
+          "Página aberta no navegador interno de outra aplicação (Instagram, Facebook), que pode não dar acesso à câmara",
+          "Abrir o endereço no Safari"
+         ]
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "cls": "",
+       "html": "Para ver os erros: no computador, abra as ferramentas de programador (F12) e o separador <em>Console</em>. No Android, ligue o telemóvel por USB e abra <code>chrome://inspect</code> no Chrome do computador."
+      },
+      {
+       "t": "verifica",
+       "pergunta": "A cena funciona em http://localhost:8000 no computador, mas não abre a câmara em http://192.168.1.20:8000 no telemóvel. Porquê?",
+       "resposta": "localhost é tratado como contexto seguro; um endereço IP da rede local por HTTP não é. O telemóvel bloqueia a câmara. A solução é servir por HTTPS."
+      }
+     ],
+     "notas": "",
+     "tempo": 20,
+     "desconhecidos": []
+    },
+    {
+     "id": "desafio",
+     "tipo": "passo",
+     "oculto": false,
+     "rotulo": "Desafio",
+     "titulo": "O seu próprio alvo",
+     "checkpoint": true,
+     "blocos": [
+      {
+       "t": "lista",
+       "ordenada": true,
+       "itens": [
+        "Escolha uma imagem sua (uma capa, um postal, uma página de manual) e verifique-a com os critérios de 1.1.",
+        "Compile-a com a ferramenta incluída.",
+        "Copie o Exemplo 1 para <code>meu-alvo.html</code>, mude o caminho do <code>.mind</code> e a proporção do plano (altura = altura da imagem ÷ largura).",
+        "Ponha a caixa num ponto da imagem que tenha significado (sobre um título, uma personagem, um edifício).",
+        "Publique e teste no telemóvel."
+       ]
+      },
+      {
+       "t": "caixa",
+       "tipo": "nota",
+       "html": "Guarde o ficheiro: é a base do projeto final, no Módulo 4."
+      }
+     ],
+     "notas": "",
+     "tempo": 50,
+     "desconhecidos": []
+    }
+   ]
+  }
+ ]
+}

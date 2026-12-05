@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Se usar este recurso, cite-o assim."
+title: "Realidade aumentada na Web com MindAR: do cartaz impresso ao telemóvel, sem instalar nada"
+version: "1.0"
+type: software
+license: CC-BY-SA-4.0
+authors:
+  - family-names: Almeida
+    given-names: Armando
+  - family-names: Rocha
+    given-names: Lara
+  - family-names: Caldeira
+    given-names: Nelson
+    orcid: "https://orcid.org/0009-0009-3788-9943"
+keywords:
+  - recursos educativos abertos
+  - realidade aumentada
+  - WebAR
+  - MindAR
+  - A-Frame

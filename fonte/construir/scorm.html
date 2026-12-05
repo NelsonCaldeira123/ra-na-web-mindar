@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Realidade aumentada na Web com MindAR</title>
+<style>
+html, body { margin: 0; height: 100%; }
+iframe { border: 0; width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body data-aulas="4">
+<iframe src="index.html" title="Realidade aumentada na Web com MindAR" allow="fullscreen; camera; autoplay"></iframe>
+<script>
+/* Realidade aumentada na Web com MindAR: ligação a um LMS por SCORM 1.2. Esta página fica aberta durante toda a sessão
+ * e as páginas do recurso correm dentro dela. Código: licença MIT (c) 2026 Armando Almeida, Lara Rocha e Nelson Caldeira. */
+(function () {
+  'use strict';
+  var api = null, aberto = false, inicio = new Date().getTime(), notas = {};
+  var totalAulas = parseInt(document.body.getAttribute('data-aulas'), 10) || 5;
+
+  function procurar(janela) {
+    var n = 0;
+    try {
+      while (janela && !janela.API && janela.parent && janela.parent !== janela && n < 12) { janela = janela.parent; n++; }
+      return janela && janela.API ? janela.API : null;
+    } catch (e) { return null; }
+  }
+  function obterApi() {
+    var a = procurar(window);
+    if (!a) { try { if (window.opener) a = procurar(window.opener); } catch (e) { a = null; } }
+    return a;
+  }
+  function dois(v) { return (v < 10 ? '0' : '') + v; }
+  function tempoSessao() {
+    var s = Math.floor((new Date().getTime() - inicio) / 1000);
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
+    return ('000' + h).slice(-4) + ':' + dois(m) + ':' + dois(s % 60) + '.00';
+  }
+  function chamar(nome, a, b) {
+    try { return b === undefined ? api[nome](a) : api[nome](a, b); } catch (e) { return ''; }
+  }
+  function abrir() {
+    api = obterApi();
+    if (!api) return;
+    aberto = String(chamar('LMSInitialize', '')) === 'true';
+    if (!aberto) return;
+    try { notas = JSON.parse(String(chamar('LMSGetValue', 'cmi.suspend_data')) || '{}') || {}; } catch (e) { notas = {}; }
+    var estado = String(chamar('LMSGetValue', 'cmi.core.lesson_status'));
+    if (estado === 'not attempted' || estado === '') {
+      chamar('LMSSetValue', 'cmi.core.lesson_status', 'incomplete');
+      chamar('LMSCommit', '');
+    }
+  }
+  function fechar() {
+    if (!aberto) return;
+    chamar('LMSSetValue', 'cmi.core.session_time', tempoSessao());
+    chamar('LMSCommit', '');
+    chamar('LMSFinish', '');
+    aberto = false;
+  }
+  abrir();
+  window.addEventListener('pagehide', fechar);
+  window.addEventListener('beforeunload', fechar);
+
+  window.REA_SCORM = {
+    ativo: function () { return aberto; },
+    notas: function () { return notas; },
+    // Guarda a autoavaliação de um módulo (0 a 100) e comunica a média das que já foram feitas.
+    registar: function (aula, percentagem) {
+      if (!aberto) return false;
+      notas[aula] = Math.round(percentagem);
+      var chaves = Object.keys(notas), soma = 0;
+      chaves.forEach(function (k) { soma += notas[k]; });
+      chamar('LMSSetValue', 'cmi.suspend_data', JSON.stringify(notas));
+      chamar('LMSSetValue', 'cmi.core.score.min', '0');
+      chamar('LMSSetValue', 'cmi.core.score.max', '100');
+      chamar('LMSSetValue', 'cmi.core.score.raw', String(Math.round(soma / chaves.length)));
+      chamar('LMSSetValue', 'cmi.core.lesson_status', chaves.length >= totalAulas ? 'completed' : 'incomplete');
+      return String(chamar('LMSCommit', '')) === 'true';
+    }
+  };
+})();
+</script>
+</body>
+</html>
