@@ -72,7 +72,7 @@ def modelo():
     p3 = parte("testar", "Servir a página, testar com a webcam e levar a cena para o telemóvel.", [
         seccao("sec3", "Parte 3", "Testar e levar para o telemóvel", "A câmara só funciona num contexto seguro: localhost no computador, HTTPS no telemóvel."),
         passo("localhost", "3.1 · Prática", "Servir a pasta no computador", [
-            P("Abrir o ficheiro com duplo clique não funciona: o endereço começa por <code>file://</code>, o navegador recusa a câmara e bloqueia o carregamento do <code>.mind</code>. É preciso um servidor local. Escolha uma das opções:"),
+            P("Abrir o ficheiro com duplo clique não funciona: o endereço começa por <code>file://</code> e o navegador bloqueia o carregamento do <code>.mind</code> e dos modelos, porque trata esses pedidos como vindos de outra origem. No Chrome, a câmara até liga, mas o alvo nunca é reconhecido. É preciso um servidor local. Escolha uma das opções:"),
             CODIGO("Terminal, dentro da pasta exemplos/", "python -m http.server 8000"),
             P("Depois abra <code>http://localhost:8000/exemplo-1-caixa.html</code>. Em alternativa, no VS Code, instale a extensão <em>Live Server</em>, clique com o botão direito no ficheiro e escolha <em>Open with Live Server</em>."),
             L(["Aceite o pedido de acesso à câmara.",
@@ -95,7 +95,8 @@ def modelo():
         ], 40, cp=True),
         passo("problemas", "3.3 · Diagnóstico", "Problemas frequentes", [
             T(["Sintoma", "Causa provável", "O que fazer"], [
-                ["Ecrã branco e nenhum pedido de câmara", "Página aberta com file:// ou por HTTP", "Servir por localhost ou HTTPS"],
+                ["Nenhum pedido de câmara", "Página servida por HTTP, fora de localhost", "Servir por HTTPS"],
+                ["A câmara liga, o alvo nunca é encontrado e a consola mostra um erro de CORS", "Página aberta com duplo clique (file://)", "Servir por localhost ou HTTPS"],
                 ["A câmara liga, mas nada aparece", "O .mind não corresponde à imagem mostrada, ou o caminho está errado", "Confirmar o caminho em imageTargetSrc e compilar de novo a imagem certa"],
                 ["O conteúdo treme ou salta", "Alvo com pouco pormenor, pouca luz ou reflexos", "Melhorar a luz, usar papel mate, rever a imagem (1.1)"],
                 ["O conteúdo aparece deitado ou de lado", "Os eixos do alvo (Z sai do cartaz)", "Rodar um elemento pai (Módulo 3)"],

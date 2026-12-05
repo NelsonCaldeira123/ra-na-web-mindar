@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Se usar este recurso, cite-o assim."
 title: "Realidade aumentada na Web com MindAR: do cartaz impresso ao telemóvel, sem instalar nada"
-version: "1.0"
+version: "1.0.1"
 doi: 10.5281/zenodo.24867788
 url: "https://nelsoncaldeira123.github.io/ra-na-web-mindar/"
 repository-code: "https://github.com/NelsonCaldeira123/ra-na-web-mindar"

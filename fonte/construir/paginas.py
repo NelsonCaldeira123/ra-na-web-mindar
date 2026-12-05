@@ -22,7 +22,7 @@ def _apa(curso):
     nomes = [("%s, %s" % (a["apelido"], a["iniciais"])) for a in curso["autores"]]
     autores = ", ".join(nomes[:-1]) + ", &amp; " + nomes[-1]
     doi = ' <a href="https://doi.org/%s">https://doi.org/%s</a>' % (curso["doi"], curso["doi"]) if curso.get("doi") else ""
-    return "%s (%s). <i>%s</i> (Versão %s) [Recurso educativo aberto].%s" % (autores, curso["ano"], TITULO_LONGO, curso["versao"], doi)
+    return "%s (%s). <i>%s</i> (Versão %s) [Recurso educativo aberto]. Zenodo.%s" % (autores, curso["ano"], TITULO_LONGO, curso["versao"], doi)
 
 
 def _json_ld(curso):
@@ -34,7 +34,7 @@ def _json_ld(curso):
         autores.append(p)
     dados = {
         "@context": "https://schema.org", "@type": "Course", "name": TITULO_LONGO, "description": curso["descricao"],
-        "inLanguage": "pt-PT", "author": autores, "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "inLanguage": "pt-PT", "author": autores, "identifier": "https://doi.org/" + curso["doi"], "url": curso["site"], "license": "https://creativecommons.org/licenses/by-sa/4.0/",
         "isAccessibleForFree": True, "version": curso["versao"], "educationalLevel": "Ensino superior",
         "learningResourceType": ["módulo de aprendizagem", "exemplo de código", "autoavaliação", "guia do docente"],
         "keywords": ["recursos educativos abertos", "realidade aumentada", "WebXR", "WebAR", "MindAR", "A-Frame", "glTF", "privacidade", "acessibilidade"],
@@ -90,8 +90,8 @@ def inicio(g, numeros):
     out.append('</div></div></section>\n')
     out.append('<section class="bloco" id="exemplos" aria-labelledby="t-ex"><div class="conteudo"><h2 id="t-ex">Os exemplos</h2>'
                '<p class="estreito">Os exemplos estão na pasta <code>exemplos/</code>, com as bibliotecas, o alvo, o modelo e o som. Não fazem pedidos a outros servidores. '
-               '<strong>Para a câmara funcionar, abra-os através de um servidor</strong> (<code>http://localhost</code> no computador ou HTTPS no telemóvel), '
-               'como se explica no Módulo 2. Com duplo clique no ficheiro, a câmara não liga.</p><ul class="exemplos">')
+               '<strong>Abra-os através de um servidor</strong> (<code>http://localhost</code> no computador ou HTTPS no telemóvel), '
+               'como se explica no Módulo 2. Com duplo clique no ficheiro, o navegador bloqueia o carregamento do alvo e a experiência não arranca.</p><ul class="exemplos">')
     for href, rot, tit, txt in EXEMPLOS:
         out.append('<li class="cartao"><p class="rotulo">%s</p><h3><a href="%s" target="_blank" rel="noopener">%s</a></h3><p>%s</p></li>' % (rot, href, tit, txt))
     out.append('</ul></div></section>\n')
@@ -115,17 +115,29 @@ def inicio(g, numeros):
                '<p class="estreito">As páginas do recurso foram verificadas com o axe-core (acessibilidade) e com o validador de HTML do W3C, e lidas num ecrã de 390 píxeis de largura.</p>'
                '</div></section>\n')
     autores = "; ".join("%s%s" % (e(a["nome"]), " (ORCID %s)" % a["orcid"] if a.get("orcid") else "") for a in curso["autores"])
-    out.append('<section class="bloco" id="sobre" aria-labelledby="t-sobre"><div class="conteudo"><h2 id="t-sobre">Sobre este recurso</h2><h3>Ficha</h3>')
-    out.append(_tabela("Ficha do recurso", None, [
-        ["Título", "<i>%s</i>" % TITULO_LONGO],
+    out.append('<section class="bloco" id="sobre" aria-labelledby="t-sobre"><div class="conteudo"><h2 id="t-sobre">Sobre este recurso</h2><h3>Ficha de planificação</h3>')
+    out.append(_tabela("Ficha de planificação", None, [
+        ["Título do REA", "<i>%s</i>" % TITULO_LONGO],
         ["Autores", autores],
-        ["Versão", "%s (%s)" % (curso["versao"], curso["ano"])],
-        ["Língua", "Português (Portugal)"],
-        ["Público", "Estudantes do ensino superior e docentes de multimédia, design, comunicação, educação e património; não exige experiência de programação no Módulo 1 e pede noções de HTML nos restantes"],
-        ["DOI", '<a href="https://doi.org/%s">https://doi.org/%s</a> (versão %s); todas as versões: <a href="https://doi.org/%s">%s</a>' % (curso["doi"], curso["doi"], curso["versao"], curso["doi_conceito"], curso["doi_conceito"])],
-        ["Em linha", '<a href="%s">%s</a> · código em <a href="%s">GitHub</a>' % (curso["site"], curso["site"], curso["repositorio"])],
-        ["Formato", "Páginas web autónomas (HTML, CSS, JavaScript), que funcionam sem internet; pacote SCORM 1.2 para plataformas de aprendizagem"],
+        ["Público-alvo", "Estudantes do ensino superior e docentes de multimédia, design, comunicação, educação e património. O Módulo 1 não exige experiência de programação; os restantes pedem noções de HTML"],
+        ["Objetivos de aprendizagem", "Distinguir realidade aumentada, virtual e mista e aplicar os critérios de Azuma · criar e publicar uma experiência de realidade aumentada na Web a partir de uma imagem-alvo · integrar modelos 3D com animação, toque e som · avaliar a experiência quanto ao desempenho, à privacidade, à acessibilidade e aos direitos de autor · justificar o que a experiência ganha por estar ancorada ao objeto físico"],
+        ["Formatos", "Texto, esquemas e capturas de ecrã; código comentado e copiável; exemplos interativos de realidade aumentada; modelo 3D (glTF) e som; perguntas de autoavaliação. Sítio web autónomo (HTML, CSS e JavaScript), que funciona sem internet, e pacote SCORM 1.2"],
+        ["Licença", 'Conteúdos: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt">CC BY-SA 4.0</a>; código: MIT'],
+        ["Ferramentas utilizadas", "A-Frame 1.8.0 e MindAR 1.2.5 (experiências); glTF Transform (modelo 3D); Python (geração do sítio e do cartaz); Playwright, axe-core e validador do W3C (testes); GitHub Pages, Zenodo e Notion (publicação)"],
+        ["Estratégia de avaliação", "Pontos de verificação com resposta comentada em cada secção; seis perguntas de autoavaliação por módulo; desafios práticos nos Módulos 2 e 3; projeto final com rubrica de quatro níveis, no guia do docente"],
+        ["Repositório de publicação", 'Zenodo: <a href="https://doi.org/%s">https://doi.org/%s</a> (todas as versões) · em linha: <a href="%s">%s</a> · código: <a href="%s">GitHub</a>' % (curso["doi"], curso["doi"], curso["site"], curso["site"], curso["repositorio"])],
+        ["Versão e língua", "%s (%s) · português (Portugal)" % (curso["versao"], curso["ano"])],
         ["Origem", e(curso["origem"])],
+    ]))
+    out.append('<h3>Critérios de qualidade</h3><p class="estreito">Como o recurso responde aos sete critérios de qualidade para REA trabalhados na unidade curricular <i>Recursos Educativos Digitais</i>. É uma autoavaliação dos autores, não uma revisão independente.</p>')
+    out.append(_tabela("Critérios de qualidade", ["Critério", "Como o recurso responde"], [
+        ["Clareza e rigor conceptual", "Conceitos apoiados em fontes académicas indicadas; afirmações técnicas confirmadas em testes; estado de compatibilidade dos navegadores datado."],
+        ["Acessibilidade e usabilidade", "Navegação por teclado, texto alternativo nas imagens e estados anunciados a leitores de ecrã; páginas verificadas com o axe-core; funciona no computador e no telemóvel, sem instalação nem conta."],
+        ["Interatividade e envolvimento", "Exemplos de realidade aumentada que o estudante experimenta e altera; pontos de verificação; autoavaliação com retorno imediato; desafios sobre imagens e modelos seus."],
+        ["Alinhamento com os objetivos pedagógicos", "Cada módulo abre com os objetivos e fecha com uma evidência; a correspondência está no guia do docente."],
+        ["Licenciamento claro e aberto", "CC BY-SA 4.0 nos conteúdos e MIT no código, indicadas em todas as páginas; os avisos de licença das bibliotecas vão incluídos."],
+        ["Adaptação e reutilização", "Formatos abertos (HTML, glTF, JSON); textos e programas de geração incluídos na pasta <code>fonte/</code>; exemplos autónomos; repositório público."],
+        ["Inclusão e diversidade de formatos", "Texto, esquemas, capturas, código, experiências interativas, som e 3D; alternativa em texto para quem não pode usar a câmara. Ainda não tem vídeo nem narração áudio."],
     ]))
     out.append(
         '<h3>Licenças</h3><p class="estreito">Os textos, os esquemas, o cartaz, o modelo 3D e o som têm a licença '
@@ -267,6 +279,8 @@ def textos(g, numeros):
 
 [![DOI](https://zenodo.org/badge/DOI/%(doi_conceito)s.svg)](https://doi.org/%(doi_conceito)s)
 
+![Realidade aumentada na Web com MindAR: do cartaz impresso ao telemóvel, sem instalar nada](media/capa-rea-v2.jpg)
+
 **Ver em linha:** %(site)s
 
 Recurso educativo aberto (REA) com quatro módulos sobre realidade aumentada na Web: experiências que abrem no navegador do telemóvel a partir de um cartaz, sem instalar nenhuma aplicação, feitas com A-Frame e MindAR.
@@ -275,14 +289,14 @@ Recurso educativo aberto (REA) com quatro módulos sobre realidade aumentada na 
 - **Versão:** %(versao)s (%(ano)s)
 - **Língua:** português (Portugal)
 - **Licenças:** textos, esquemas, cartaz, modelo e som em CC BY-SA 4.0; código em MIT (ver `LICENCA.md`)
-- **Zenodo:** versão 1.0 em https://doi.org/%(doi)s; todas as versões em https://doi.org/%(doi_conceito)s
+- **Zenodo:** https://doi.org/%(doi_conceito)s (todas as versões; abre sempre a mais recente)
 - **Repositório:** %(repositorio)s
 
 ## Como usar
 
 Descomprima a pasta e abra `index.html` num navegador. Para ler o recurso não precisa de internet nem de instalar nada.
 
-Os exemplos usam a câmara e, por isso, **têm de ser abertos através de um servidor**: no computador, na pasta do recurso, `python -m http.server 8000` e depois `http://localhost:8000/exemplos/`; no telemóvel, publique a pasta num alojamento com HTTPS (o Módulo 2 explica como, com o GitHub Pages).
+Os exemplos **têm de ser abertos através de um servidor**, porque o navegador bloqueia o carregamento do alvo e dos modelos quando a página é aberta com duplo clique, e porque a câmara exige HTTPS fora de `localhost`: no computador, na pasta do recurso, `python -m http.server 8000` e depois `http://localhost:8000/exemplos/`; no telemóvel, publique a pasta num alojamento com HTTPS (o Módulo 2 explica como, com o GitHub Pages).
 
 Para uma plataforma como o Moodle, use o pacote `_SCORM12.zip` (SCORM 1.2).
 
@@ -313,6 +327,11 @@ python3 construir/gerar.py
 ```
 
 `construir/imagens.py` só é preciso se refizer as capturas (pede Pillow e a pasta `capturas/`).
+
+## Versões
+
+- **1.0.1** (5 de dezembro de 2026): ordem dos autores e DOI na citação; ficha de planificação e critérios de qualidade na página inicial; correção da explicação sobre `file://` (o que falha é o carregamento do alvo, não a câmara); imagem de partilha.
+- **1.0** (5 de dezembro de 2026): primeira versão (DOI 10.5281/zenodo.24867789).
 
 ## Como citar
 

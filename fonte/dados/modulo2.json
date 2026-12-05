@@ -450,7 +450,7 @@
       {
        "t": "p",
        "cls": "",
-       "html": "Abrir o ficheiro com duplo clique não funciona: o endereço começa por <code>file://</code>, o navegador recusa a câmara e bloqueia o carregamento do <code>.mind</code>. É preciso um servidor local. Escolha uma das opções:"
+       "html": "Abrir o ficheiro com duplo clique não funciona: o endereço começa por <code>file://</code> e o navegador bloqueia o carregamento do <code>.mind</code> e dos modelos, porque trata esses pedidos como vindos de outra origem. No Chrome, a câmara até liga, mas o alvo nunca é reconhecido. É preciso um servidor local. Escolha uma das opções:"
       },
       {
        "t": "pre",
@@ -562,8 +562,17 @@
          "cab": false,
          "cls": [],
          "celulas": [
-          "Ecrã branco e nenhum pedido de câmara",
-          "Página aberta com file:// ou por HTTP",
+          "Nenhum pedido de câmara",
+          "Página servida por HTTP, fora de localhost",
+          "Servir por HTTPS"
+         ]
+        },
+        {
+         "cab": false,
+         "cls": [],
+         "celulas": [
+          "A câmara liga, o alvo nunca é encontrado e a consola mostra um erro de CORS",
+          "Página aberta com duplo clique (file://)",
           "Servir por localhost ou HTTPS"
          ]
         },

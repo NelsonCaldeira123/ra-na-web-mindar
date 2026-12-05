@@ -158,13 +158,22 @@ def organizar(modelo):
 
 # --------------------------------------------------------------------------- páginas
 
+def partilha(titulo, descricao):
+    """Metadados para a pré-visualização da ligação em redes sociais e aplicações de mensagens."""
+    if not curso.get("site"):
+        return ""
+    return ('<meta property="og:type" content="website">\n<meta property="og:title" content="%s">\n'
+            '<meta property="og:description" content="%s">\n<meta property="og:image" content="%smedia/capa-og.jpg">\n'
+            '<meta name="twitter:card" content="summary_large_image">\n' % (e(titulo), e(descricao), curso["site"]))
+
+
 def cabeca(titulo, descricao, extra=""):
     return (
         '<!doctype html>\n<html lang="pt-PT">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         '<title>%s</title>\n<meta name="description" content="%s">\n'
-        '<meta name="author" content="%s">\n<link rel="icon" href="data:,">\n<link rel="stylesheet" href="css/estilo.css">\n%s</head>\n'
-        % (e(titulo), e(descricao), e(AUTORES), extra)
+        '<meta name="author" content="%s">\n%s<link rel="icon" href="data:,">\n<link rel="stylesheet" href="css/estilo.css">\n%s</head>\n'
+        % (e(titulo), e(descricao), e(AUTORES), partilha(titulo, descricao), extra)
     )
 
 
@@ -269,7 +278,7 @@ def pagina_glossario():
 
 
 FONTE = ["construir/gerar.py", "construir/paginas.py", "construir/empacotar.py", "construir/estilo.css", "construir/app.js",
-         "construir/scorm.html", "construir/imagens.py", "construir/cartaz.py", "construir/modelo3d.mjs",
+         "construir/scorm.html", "construir/imagens.py", "construir/capa.py", "construir/cartaz.py", "construir/modelo3d.mjs",
          "construir/compilar.html", "construir/compilar.py", "construir/conteudo/base.py", "construir/conteudo/escrever.py",
          "construir/conteudo/m1.py", "construir/conteudo/m2.py", "construir/conteudo/m3.py", "construir/conteudo/m4.py"]
 

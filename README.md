@@ -2,22 +2,24 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24867788.svg)](https://doi.org/10.5281/zenodo.24867788)
 
+![Realidade aumentada na Web com MindAR: do cartaz impresso ao telemóvel, sem instalar nada](media/capa-rea-v2.jpg)
+
 **Ver em linha:** https://nelsoncaldeira123.github.io/ra-na-web-mindar/
 
 Recurso educativo aberto (REA) com quatro módulos sobre realidade aumentada na Web: experiências que abrem no navegador do telemóvel a partir de um cartaz, sem instalar nenhuma aplicação, feitas com A-Frame e MindAR.
 
 - **Autores:** Nelson Caldeira, Armando Almeida, Lara Rocha
-- **Versão:** 1.0 (2026)
+- **Versão:** 1.0.1 (2026)
 - **Língua:** português (Portugal)
 - **Licenças:** textos, esquemas, cartaz, modelo e som em CC BY-SA 4.0; código em MIT (ver `LICENCA.md`)
-- **Zenodo:** versão 1.0 em https://doi.org/10.5281/zenodo.24867789; todas as versões em https://doi.org/10.5281/zenodo.24867788
+- **Zenodo:** https://doi.org/10.5281/zenodo.24867788 (todas as versões; abre sempre a mais recente)
 - **Repositório:** https://github.com/NelsonCaldeira123/ra-na-web-mindar
 
 ## Como usar
 
 Descomprima a pasta e abra `index.html` num navegador. Para ler o recurso não precisa de internet nem de instalar nada.
 
-Os exemplos usam a câmara e, por isso, **têm de ser abertos através de um servidor**: no computador, na pasta do recurso, `python -m http.server 8000` e depois `http://localhost:8000/exemplos/`; no telemóvel, publique a pasta num alojamento com HTTPS (o Módulo 2 explica como, com o GitHub Pages).
+Os exemplos **têm de ser abertos através de um servidor**, porque o navegador bloqueia o carregamento do alvo e dos modelos quando a página é aberta com duplo clique, e porque a câmara exige HTTPS fora de `localhost`: no computador, na pasta do recurso, `python -m http.server 8000` e depois `http://localhost:8000/exemplos/`; no telemóvel, publique a pasta num alojamento com HTTPS (o Módulo 2 explica como, com o GitHub Pages).
 
 Para uma plataforma como o Moodle, use o pacote `_SCORM12.zip` (SCORM 1.2).
 
@@ -52,6 +54,11 @@ python3 construir/gerar.py
 
 `construir/imagens.py` só é preciso se refizer as capturas (pede Pillow e a pasta `capturas/`).
 
+## Versões
+
+- **1.0.1** (5 de dezembro de 2026): ordem dos autores e DOI na citação; ficha de planificação e critérios de qualidade na página inicial; correção da explicação sobre `file://` (o que falha é o carregamento do alvo, não a câmara); imagem de partilha.
+- **1.0** (5 de dezembro de 2026): primeira versão (DOI 10.5281/zenodo.24867789).
+
 ## Como citar
 
-Caldeira, N., Almeida, A., & Rocha, L. (2026). *Realidade aumentada na Web com MindAR: do cartaz impresso ao telemóvel, sem instalar nada* (Versão 1.0) [Recurso educativo aberto]. <a href="https://doi.org/10.5281/zenodo.24867789">https://doi.org/10.5281/zenodo.24867789</a>
+Caldeira, N., Almeida, A., & Rocha, L. (2026). *Realidade aumentada na Web com MindAR: do cartaz impresso ao telemóvel, sem instalar nada* (Versão 1.0.1) [Recurso educativo aberto]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24867788">https://doi.org/10.5281/zenodo.24867788</a>

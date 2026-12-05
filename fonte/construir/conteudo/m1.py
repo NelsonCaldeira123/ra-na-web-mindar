@@ -74,7 +74,7 @@ def modelo():
               "Porque o Safari em iOS e iPadOS não suporta a WebXR Device API, o que deixaria de fora parte do público. A WebAR por visão computacional, com getUserMedia, funciona em Android e em iOS."),
         ], 25),
         passo("seguranca", "2.2 · Conceito", "Segurança, permissões e privacidade", [
-            L(["<strong>Contexto seguro.</strong> A câmara (getUserMedia) e os sensores de movimento só funcionam em páginas servidas por HTTPS ou em localhost. Uma página em HTTP simples não consegue pedir a câmara, e abrir o ficheiro com duplo clique (file://) também não funciona.",
+            L(["<strong>Contexto seguro.</strong> A câmara (getUserMedia) e os sensores de movimento só funcionam em páginas servidas por HTTPS ou em localhost. Uma página em HTTP simples não consegue pedir a câmara. Abrir o ficheiro com duplo clique (file://) também não serve, por outra razão: o navegador bloqueia o carregamento do alvo e dos modelos.",
                "<strong>Consentimento explícito.</strong> O navegador mostra sempre um pedido de permissão; nenhuma página liga a câmara em silêncio. Quem recusa fica sem experiência, por isso a página deve explicar para que serve a câmara antes de a pedir.",
                "<strong>Processamento local.</strong> Com A-Frame e MindAR, as imagens da câmara são processadas na memória e na placa gráfica do telemóvel e não são enviadas para nenhum servidor. É a privacidade desde a conceção e por defeito (RGPD, art. 25.º).",
                "<strong>A garantia tem condições.</strong> Só vale se a página não fizer mais nada com o vídeo. Um serviço de estatísticas, um tipo de letra de terceiros ou uma biblioteca numa CDN fazem pedidos a outros servidores e expõem o endereço IP de quem usa.",
@@ -137,8 +137,8 @@ QUIZ = [
      "r": "Os autores desaconselham a leitura como extended reality: o X funciona como variável (xReality)."},
     {"p": "Porque é que este recurso usa WebAR por visão computacional e não o modo immersive-ar?", "o": ["Porque é mais rápida", "Porque o Safari em iOS não suporta a WebXR Device API", "Porque não precisa de câmara", "Porque não precisa de HTTPS"], "c": 1,
      "r": "A visão computacional com getUserMedia funciona em Android e em iOS; o immersive-ar deixaria de fora quem usa iPhone."},
-    {"p": "Porque é que uma página de RA não funciona quando se abre o ficheiro com duplo clique?", "o": ["Porque o ficheiro está corrompido", "Porque a câmara e o carregamento de recursos exigem a página servida por HTTPS ou por localhost", "Porque o MindAR precisa de internet", "Porque o A-Frame só corre no Chrome"], "c": 1,
-     "r": "file:// não é um contexto seguro para a câmara e o navegador bloqueia o carregamento dos ficheiros auxiliares."},
+    {"p": "Porque é que uma página de RA não funciona quando se abre o ficheiro com duplo clique?", "o": ["Porque o ficheiro está corrompido", "Porque, em file://, o navegador bloqueia o carregamento do alvo e dos modelos", "Porque o MindAR precisa de internet", "Porque o A-Frame só corre no Chrome"], "c": 1,
+     "r": "Em file://, os pedidos ao ficheiro .mind e aos modelos são tratados como vindos de outra origem e ficam bloqueados. A câmara pode até ligar, mas o alvo nunca chega a ser carregado."},
     {"p": "Quando é que o processamento local da imagem garante a privacidade de quem usa a experiência?", "o": ["Sempre, porque o MindAR não envia imagens", "Só se a página não fizer outros pedidos que exponham dados, como estatísticas ou bibliotecas em CDN", "Só em iOS", "Só se a página usar o modo immersive-ar"], "c": 1,
      "r": "O processamento local é uma propriedade da arquitetura, não da tecnologia: um pedido a terceiros já expõe o endereço IP."},
 ]

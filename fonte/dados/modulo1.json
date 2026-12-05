@@ -399,7 +399,7 @@
        "t": "lista",
        "ordenada": false,
        "itens": [
-        "<strong>Contexto seguro.</strong> A câmara (getUserMedia) e os sensores de movimento só funcionam em páginas servidas por HTTPS ou em localhost. Uma página em HTTP simples não consegue pedir a câmara, e abrir o ficheiro com duplo clique (file://) também não funciona.",
+        "<strong>Contexto seguro.</strong> A câmara (getUserMedia) e os sensores de movimento só funcionam em páginas servidas por HTTPS ou em localhost. Uma página em HTTP simples não consegue pedir a câmara. Abrir o ficheiro com duplo clique (file://) também não serve, por outra razão: o navegador bloqueia o carregamento do alvo e dos modelos.",
         "<strong>Consentimento explícito.</strong> O navegador mostra sempre um pedido de permissão; nenhuma página liga a câmara em silêncio. Quem recusa fica sem experiência, por isso a página deve explicar para que serve a câmara antes de a pedir.",
         "<strong>Processamento local.</strong> Com A-Frame e MindAR, as imagens da câmara são processadas na memória e na placa gráfica do telemóvel e não são enviadas para nenhum servidor. É a privacidade desde a conceção e por defeito (RGPD, art. 25.º).",
         "<strong>A garantia tem condições.</strong> Só vale se a página não fizer mais nada com o vídeo. Um serviço de estatísticas, um tipo de letra de terceiros ou uma biblioteca numa CDN fazem pedidos a outros servidores e expõem o endereço IP de quem usa.",

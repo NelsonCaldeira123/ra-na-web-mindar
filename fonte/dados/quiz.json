@@ -48,12 +48,12 @@
    "p": "Porque é que uma página de RA não funciona quando se abre o ficheiro com duplo clique?",
    "o": [
     "Porque o ficheiro está corrompido",
-    "Porque a câmara e o carregamento de recursos exigem a página servida por HTTPS ou por localhost",
+    "Porque, em file://, o navegador bloqueia o carregamento do alvo e dos modelos",
     "Porque o MindAR precisa de internet",
     "Porque o A-Frame só corre no Chrome"
    ],
    "c": 1,
-   "r": "file:// não é um contexto seguro para a câmara e o navegador bloqueia o carregamento dos ficheiros auxiliares."
+   "r": "Em file://, os pedidos ao ficheiro .mind e aos modelos são tratados como vindos de outra origem e ficam bloqueados. A câmara pode até ligar, mas o alvo nunca chega a ser carregado."
   },
   {
    "p": "Quando é que o processamento local da imagem garante a privacidade de quem usa a experiência?",
